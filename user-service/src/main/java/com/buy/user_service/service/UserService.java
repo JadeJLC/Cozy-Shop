@@ -1,0 +1,118 @@
+package com.buy.user_service.service;
+
+import java.util.Locale;
+import java.util.Optional;
+
+import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import com.buy.user_service.dto.*;
+import com.buy.user_service.exception.EmailAlreadyUsedException;
+import com.buy.user_service.exception.InvalidCredentialsException;
+import com.buy.user_service.exception.UserNotFoundException;
+import com.buy.user_service.model.*;
+import com.buy.user_service.repository.UserRepository;
+import org.springframework.dao.DuplicateKeyException;
+
+@Service 
+public class UserService {
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    private String normalizeEmail(String email) {
+        return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+
+    private User findUserIfExists(String id) {
+        Optional<User> user = userRepository.findById(id);
+        if (user.isEmpty()) {
+            throw new UserNotFoundException();
+        }
+
+        return user.get();
+    }
+
+    /**
+     * Enregistrement d'un nouvel utilisateur à partir d'une requête d'inscription
+     * @param request RegisterRequest : email, mdp, nom, rôle
+     * @return UserResponse renvoyé au client, affiché (donc sans mdp)
+     */
+    public UserResponse registerUser(RegisterRequest request) {
+        String email = normalizeEmail(request.email());
+        if (userRepository.existsByEmail(email)) {
+            throw new EmailAlreadyUsedException();
+        }
+
+        String hashedPassword = passwordEncoder.encode(request.password());
+
+        User user = new User();
+            user.setName(request.name());
+            user.setEmail(email);
+            user.setPassword(hashedPassword);
+            user.setRole(request.role());
+            
+        try {
+            User saved = userRepository.save(user);       
+            return UserResponse.from(saved);
+        } catch (DuplicateKeyException e) {
+            throw new EmailAlreadyUsedException();
+        }
+    }
+    
+    /**
+     * Authentification d'un utilisateur à partir d'une requête de connexion
+     * @param request LoginRequest : email, mdp
+     * @return User pour la connexion
+     */
+    public User authenticateUser(LoginRequest request) {
+        String email = normalizeEmail(request.email());
+        Optional<User> user = userRepository.findByEmail(email);
+        
+        if (user.isEmpty() || !passwordEncoder.matches(request.password(), user.get().getPassword())) {
+            throw new InvalidCredentialsException();
+        } 
+ 
+        return user.get();
+    }
+
+    /**
+     * Récupère et renvoie les informations d'un utilisateur via son id
+     * @param id id unique de l'utilisateur
+     * @return UserResponse renvoyé au client, affiché
+     */
+    public UserResponse getById(String id) {
+        User user = findUserIfExists(id);
+
+        return UserResponse.from(user);
+    }
+
+    public UserResponse updateProfile(String id, UpdateProfileRequest request) {
+        User user = findUserIfExists(id);
+        String email = normalizeEmail(request.email());
+        if (!email.equals(user.getEmail()) && userRepository.existsByEmail(email)) {
+            throw new EmailAlreadyUsedException();
+        }
+
+        user.setName(request.name());
+        user.setEmail(email);
+
+         try {
+            User saved = userRepository.save(user);       
+            return UserResponse.from(saved);
+        } catch (DuplicateKeyException e) {
+            throw new EmailAlreadyUsedException();
+        }
+    }
+
+    public void deleteUser(String id) {
+        User user = findUserIfExists(id);
+
+        userRepository.delete(user);
+    }
+}

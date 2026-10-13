@@ -25,6 +25,7 @@ public class User {
     private Role role;
     @Field 
     private String avatar;
+
     
     public String getId() { return this.id; }
     public String getName() { return this.name; }
