@@ -24,11 +24,20 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    /**
+     * Retire les majuscules et espaces éventuels de l'email pour la comparaison
+     * @param email Email à vérifier
+     * @return Email normalisé
+     */
     private String normalizeEmail(String email) {
         return email.trim().toLowerCase(Locale.ROOT);
     }
 
-
+    /**
+     * Vérifie si l'utilisateur existe à partir de son id ou envoie une erreur UserNotFound
+     * @param id Utilisateur à rechercher
+     * @return L'utilisateur s'il est retrouvé
+     */
     private User findUserIfExists(String id) {
         Optional<User> user = userRepository.findById(id);
         if (user.isEmpty()) {
@@ -92,6 +101,12 @@ public class UserService {
         return UserResponse.from(user);
     }
 
+    /**
+     * Mise à jour du profil d'un utilisateur : nom et email uniquement
+     * @param id Utilisateur à mettre à jour
+     * @param request UpdateProfileRequest contenant les nouvelles informations
+     * @return UserResponse envoyé au client et affiché
+     */
     public UserResponse updateProfile(String id, UpdateProfileRequest request) {
         User user = findUserIfExists(id);
         String email = normalizeEmail(request.email());
@@ -110,6 +125,10 @@ public class UserService {
         }
     }
 
+    /**
+     * Suppression d'un utilisateur
+     * @param id Utilisateur à supprimer
+     */
     public void deleteUser(String id) {
         User user = findUserIfExists(id);
 
