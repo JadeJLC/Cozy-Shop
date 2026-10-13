@@ -1,0 +1,36 @@
+# Secrets et configuration locale
+.env
+*.env
+*.pem
+*.key
+*.p12
+*.jks
+application-local.properties
+
+# Fichiers uploadés (media-service)
+uploads/
+media-data/
+
+# Données Docker locales
+mongo-data/
+kafka-data/
+
+# Angular
+front-end/node_modules/
+front-end/dist/
+front-end/.angular/
+
+# Maven
+**/target/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
