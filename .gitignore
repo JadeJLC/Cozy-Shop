@@ -5,7 +5,6 @@
 *.key
 *.p12
 *.jks
-application-local.properties
 
 # Fichiers uploadés (media-service)
 uploads/
