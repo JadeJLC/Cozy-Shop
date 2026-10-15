@@ -35,7 +35,7 @@ public class JwtService {
 
     private  SecretKey key;
 
-    private Logger log = LoggerFactory.getLogger(JwtService.class);
+    private static final Logger log = LoggerFactory.getLogger(JwtService.class);
 
     @PostConstruct
     public void init() {
@@ -93,7 +93,7 @@ public class JwtService {
 
     } catch (JwtException | IllegalArgumentException e) {
         
-        log.debug("Token invalide" + e.getMessage());
+        log.debug("Token invalide : {}", e.getMessage());
         return Optional.empty();
     }
 
