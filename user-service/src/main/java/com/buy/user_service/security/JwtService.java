@@ -73,8 +73,6 @@ public class JwtService {
      * @return UserClaims ou Optional vide
      */
     public Optional<UserClaims> parseToken(String token) {
-        
-
         try {
         Jws<Claims> claimsJws = Jwts.parser()
             .verifyWith(key) 
@@ -89,17 +87,9 @@ public class JwtService {
         }
 
         return Optional.of(new UserClaims(claims.getSubject(), claims.get("role", String.class)));
-        
-
     } catch (JwtException | IllegalArgumentException e) {
-        
         log.debug("Token invalide : {}", e.getMessage());
         return Optional.empty();
+    }  
     }
-
-        
-    }
-  
-
-    
 }
