@@ -15,7 +15,7 @@
 - [x] DTO d'inscription (rôle accepté : client ou seller uniquement, jamais admin)
 - [x] DTO de réponse sans mot de passe
 - [x] Hachage BCrypt
-- [ ] Inscription, login (JWT avec `sub` = userId et `role`), lecture/modification/suppression du profil
+- [x] Inscription, login (JWT avec `sub` = userId et `role`), lecture/modification/suppression du profil
 - [x] Unicité de l'email, y compris lors d'une modification
 - [x] Même erreur pour email inconnu et mot de passe faux
 - [ ] Avatar : upload réservé aux sellers
