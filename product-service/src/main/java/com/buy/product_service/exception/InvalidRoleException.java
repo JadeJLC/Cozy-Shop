@@ -3,10 +3,6 @@ package com.buy.product_service.exception;
 public class InvalidRoleException extends RuntimeException {
 
     public InvalidRoleException() {
-        super("Seul le vendeur du produit peut effectuer cette action.");
-    }
-
-    public InvalidRoleException(String msg) {
-        super("Seul le vendeur du produit peut effectuer cette action : " + msg);
+        super("Seul un compte vendeur peut effectuer cette action. Vous pouvez changer de type de compte dans votre profil pour commencer à vendre des produits.");
     }
 }

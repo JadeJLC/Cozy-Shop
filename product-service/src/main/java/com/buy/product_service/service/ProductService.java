@@ -1,6 +1,5 @@
 package com.buy.product_service.service;
 
-import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.buy.product_service.repository.ProductRepository;
 
