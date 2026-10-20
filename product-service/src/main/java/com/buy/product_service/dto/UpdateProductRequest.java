@@ -10,5 +10,5 @@ public record UpdateProductRequest(
     @NotBlank @Size(min = 3, max = 60) String name,
     @Size(max = 900) String description,
     @DecimalMax("10.0") @DecimalMin("0.0") double price,
-    @Min(1) int quantity
+    @Min(0) int quantity
 ) {}
