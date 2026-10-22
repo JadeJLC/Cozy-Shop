@@ -90,7 +90,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
     public ResponseEntity<ErrorResponse> handleUnsupportedMediaType(HttpMediaTypeNotSupportedException e) {
-        ErrorResponse body = new ErrorResponse(415, "Vous devez sélectionner un fichier.", null);
+        ErrorResponse body = new ErrorResponse(415, "Type de fichier non supporté.", null);
         return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE).body(body);
     }
 

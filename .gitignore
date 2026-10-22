@@ -9,6 +9,7 @@
 # Fichiers uploadés (media-service)
 uploads/
 media-data/
+*.png
 
 # Données Docker locales
 mongo-data/
