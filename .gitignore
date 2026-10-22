@@ -5,11 +5,11 @@
 *.key
 *.p12
 *.jks
-application-local.properties
 
 # Fichiers uploadés (media-service)
 uploads/
 media-data/
+*.png
 
 # Données Docker locales
 mongo-data/

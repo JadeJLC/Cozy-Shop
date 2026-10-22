@@ -11,16 +11,16 @@
 
 ## 1. user-service
 
-- [ ] Modèle `User` : id, name, email (unique), password, role (enum client/seller), avatar
-- [ ] DTO d'inscription (rôle accepté : client ou seller uniquement, jamais admin)
-- [ ] DTO de réponse sans mot de passe
-- [ ] Hachage BCrypt
-- [ ] Inscription, login (JWT avec `sub` = userId et `role`), lecture/modification/suppression du profil
-- [ ] Unicité de l'email, y compris lors d'une modification
-- [ ] Même erreur pour email inconnu et mot de passe faux
+- [x] Modèle `User` : id, name, email (unique), password, role (enum client/seller), avatar
+- [x] DTO d'inscription (rôle accepté : client ou seller uniquement, jamais admin)
+- [x] DTO de réponse sans mot de passe
+- [x] Hachage BCrypt
+- [x] Inscription, login (JWT avec `sub` = userId et `role`), lecture/modification/suppression du profil
+- [x] Unicité de l'email, y compris lors d'une modification
+- [x] Même erreur pour email inconnu et mot de passe faux
 - [ ] Avatar : upload réservé aux sellers
-- [ ] Filtre JWT et configuration de sécurité
-- [ ] Gestion d'erreurs globale (`@ControllerAdvice`)
+- [x] Filtre JWT et configuration de sécurité
+- [x] Gestion d'erreurs globale (`@ControllerAdvice`)
 - [ ] Kafka : publier `user.deleted`
 
 ## 2. product-service
