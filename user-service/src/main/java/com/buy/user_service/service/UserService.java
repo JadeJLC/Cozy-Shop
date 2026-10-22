@@ -4,6 +4,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.buy.user_service.dto.*;
@@ -18,12 +19,15 @@ import org.springframework.dao.DuplicateKeyException;
 public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private  final AvatarService avatarService;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, AvatarService avatarService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.avatarService = avatarService;
     }
 
+    // #region ***** Helpers
     /**
      * Retire les majuscules et espaces éventuels de l'email pour la comparaison
      * @param email Email à vérifier
@@ -47,6 +51,9 @@ public class UserService {
         return user.get();
     }
 
+    // #endregion
+
+    //#region ***** Gestion des utilisateurs
     /**
      * Enregistrement d'un nouvel utilisateur à partir d'une requête d'inscription
      * @param request RegisterRequest : email, mdp, nom, rôle
@@ -131,7 +138,56 @@ public class UserService {
      */
     public void deleteUser(String id) {
         User user = findUserIfExists(id);
+        String avatar = user.getAvatar();
 
         userRepository.delete(user);
+        avatarService.deleteAvatar(avatar);
     }
+
+    //#endregion
+
+    //#region ***** Gestion des avatars
+    public AvatarResponse getAvatar(String userId) {
+        User user = findUserIfExists(userId);
+        String avatar = user.getAvatar();
+
+       byte[] avatarData = avatarService.loadAvatar(avatar);
+       int index = avatar.lastIndexOf('.');
+       String extension = avatar.substring(index + 1);
+       if (extension.equalsIgnoreCase("jpg")) {
+        extension = "jpeg";
+       }
+
+       return new AvatarResponse(extension, avatarData);
+    }
+
+    public UserResponse updateAvatar(String userId, MultipartFile file) {
+        User user = findUserIfExists(userId);
+        String oldAvatar = user.getAvatar();
+        String newAvatar = avatarService.saveUploadedFile(file);
+
+        user.setAvatar(newAvatar);
+        try {
+            user = userRepository.save(user);
+        } catch(RuntimeException e) {
+            avatarService.deleteAvatar(newAvatar);
+            throw e;
+        }
+
+        avatarService.deleteAvatar(oldAvatar);
+        return UserResponse.from(user);
+    }
+
+    public void removeAvatar(String userId) {
+        User user = findUserIfExists(userId);
+        String avatar = user.getAvatar();
+
+        if (avatar != null) {
+            user.setAvatar(null);
+            user = userRepository.save(user);
+            avatarService.deleteAvatar(avatar);
+        }
+    }
+
+    //#endregion
 }

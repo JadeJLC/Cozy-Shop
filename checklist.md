@@ -20,7 +20,7 @@
 - [x] Même erreur pour email inconnu et mot de passe faux
 - [ ] Avatar : upload réservé aux sellers
 - [x] Filtre JWT et configuration de sécurité
-- [ ] Gestion d'erreurs globale (`@ControllerAdvice`)
+- [x] Gestion d'erreurs globale (`@ControllerAdvice`)
 - [ ] Kafka : publier `user.deleted`
 
 ## 2. product-service
