@@ -28,7 +28,7 @@
 - [x] Modèle `Product` : id, name, description, price, quantity, userId
 - [x] Validation : nom, prix > 0, quantité ≥ 0
 - [ ] Création/modification/suppression réservées aux sellers
-- [ ] Seul le seller propriétaire peut modifier/supprimer (pas d'exception admin)
+- [ ] Seul le seller propriétaire peut modifier/supprimer (pas d'exception admin) => @PreAuthorize("hasRole('SELLER')")
 - [ ] `userId` pris dans le JWT, jamais dans le body
 - [ ] Le PUT ne peut pas changer le propriétaire
 - [ ] Lecture : liste publique, détail public
