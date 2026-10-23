@@ -22,7 +22,7 @@ public class SecurityConfig {
 
 	/**
 	 * Gestion des autorisations d'accès à l'API via analyse des requêtes HTML
-	 * API stateless, register et login publics, tout le reste authentifié par JWT
+	 * API stateless, accès aux produits public, tout le reste authentifié par JWT
 	 * @param http {HttpSecurity} élément SpringSecurity lié à la requête
 	 * @return {FilterChain} une série d'actions de vérification à appliquer
 	 * @throws Exception 
@@ -36,7 +36,7 @@ public class SecurityConfig {
 			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 			.exceptionHandling(ex -> ex.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
         	.authorizeHttpRequests(authorize -> authorize
-				.requestMatchers(HttpMethod.POST, "/products").permitAll()
+				.requestMatchers(HttpMethod.GET, "/products").permitAll()
             	.anyRequest().authenticated()
 				
 				

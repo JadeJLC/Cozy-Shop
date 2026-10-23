@@ -27,8 +27,6 @@ import jakarta.annotation.PostConstruct;
 public class JwtService {
     @Value("${jwt.secret}")
     private String secretKey;
-    @Value("${jwt.expiration-minutes}")
-    private long expiration;
 
     private  SecretKey key;
 

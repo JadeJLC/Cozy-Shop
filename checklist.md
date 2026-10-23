@@ -18,15 +18,15 @@
 - [x] Inscription, login (JWT avec `sub` = userId et `role`), lecture/modification/suppression du profil
 - [x] Unicité de l'email, y compris lors d'une modification
 - [x] Même erreur pour email inconnu et mot de passe faux
-- [ ] Avatar : upload réservé aux sellers
+- [x] Avatar : upload réservé aux sellers
 - [x] Filtre JWT et configuration de sécurité
 - [x] Gestion d'erreurs globale (`@ControllerAdvice`)
 - [ ] Kafka : publier `user.deleted`
 
 ## 2. product-service
 
-- [ ] Modèle `Product` : id, name, description, price, quantity, userId
-- [ ] Validation : nom, prix > 0, quantité ≥ 0
+- [x] Modèle `Product` : id, name, description, price, quantity, userId
+- [x] Validation : nom, prix > 0, quantité ≥ 0
 - [ ] Création/modification/suppression réservées aux sellers
 - [ ] Seul le seller propriétaire peut modifier/supprimer (pas d'exception admin)
 - [ ] `userId` pris dans le JWT, jamais dans le body
