@@ -27,25 +27,25 @@
 
 - [x] Modèle `Product` : id, name, description, price, quantity, userId
 - [x] Validation : nom, prix > 0, quantité ≥ 0
-- [ ] Création/modification/suppression réservées aux sellers
-- [ ] Seul le seller propriétaire peut modifier/supprimer (pas d'exception admin) => @PreAuthorize("hasRole('SELLER')")
-- [ ] `userId` pris dans le JWT, jamais dans le body
-- [ ] Le PUT ne peut pas changer le propriétaire
-- [ ] Lecture : liste publique, détail public
-- [ ] Endpoint interne pour que media-service vérifie le propriétaire
+- [x] Création/modification/suppression réservées aux sellers
+- [x] Seul le seller propriétaire peut modifier/supprimer (pas d'exception admin) => @PreAuthorize("hasRole('SELLER')")
+- [x] `userId` pris dans le JWT, jamais dans le body
+- [x] Le PUT ne peut pas changer le propriétaire
+- [x] Lecture : liste publique, détail public
+- [x] Endpoint interne pour que media-service vérifie le propriétaire
 - [ ] Kafka : consommer `user.deleted`, publier `product.deleted`
-- [ ] Erreurs : client qui crée un produit (403), seller qui touche le produit d'un autre (403)
+- [x] Erreurs : client qui crée un produit (403), seller qui touche le produit d'un autre (403)
 
 ## 3. media-service
 
-- [ ] Modèle `Media` : id, imagePath, productId
-- [ ] Upload limité à 2 Mo (config Spring + vérification)
-- [ ] Contrôle du vrai type d'image (contenu du fichier, pas seulement l'extension ou le Content-Type)
-- [ ] Renommage des fichiers (UUID), protection contre le path traversal
+- [x] Modèle `Media` : id, imagePath, productId
+- [x] Upload limité à 2 Mo (config Spring + vérification)
+- [x] Contrôle du vrai type d'image (contenu du fichier, pas seulement l'extension ou le Content-Type)
+- [x] Renommage des fichiers (UUID), protection contre le path traversal
 - [ ] Stockage dans un volume Docker
 - [ ] Vérification du propriétaire via product-service
 - [ ] Endpoints : upload, lister par `productId`, servir l'image, supprimer
-- [ ] Messages d'erreur clairs : mauvais type, fichier trop gros
+- [x] Messages d'erreur clairs : mauvais type, fichier trop gros
 - [ ] Kafka : consommer `product.deleted`
 
 ## 4. api-gateway
@@ -59,7 +59,7 @@
 
 ## 5. Sécurité transverse
 
-- [ ] Secret JWT partagé via variable d'environnement
+- [x] Secret JWT partagé via variable d'environnement
 - [ ] Revalidation du JWT dans chaque service
 - [ ] Aucun mot de passe ni donnée sensible dans les réponses ou les logs
 - [ ] Validation côté serveur de toutes les entrées
