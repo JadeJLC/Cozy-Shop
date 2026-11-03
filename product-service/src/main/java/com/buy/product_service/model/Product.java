@@ -16,16 +16,9 @@ public class Product {
     @Field 
     private String description;
     @Field 
-    private  double price;
+    private  Double price;
     @Field 
-    private int quantity;
+    private Integer quantity;
     @Field 
     private  String userId;
-    
-    public String getId() { return this.id; }
-    public String getName() { return this.name; }
-    public String getDescription() { return this.description; }
-    public double getPrice() { return this.price; }
-    public int getQuantity() { return this.quantity; }
-    public String getUserId() {return  this.userId;}
 }

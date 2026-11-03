@@ -12,22 +12,17 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.util.unit.DataSize;
 import org.springframework.validation.FieldError;
-import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import org.springframework.web.multipart.MaxUploadSizeExceededException;
-import org.springframework.web.multipart.support.MissingServletRequestPartException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import com.buy.product_service.dto.ErrorResponse;
 
 
 @RestControllerAdvice 
 public class GlobalExceptionHandler {
-    @Value ("${spring.servlet.multipart.max-file-size}")
-    private DataSize maxSize;
-
-
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
 
@@ -71,7 +66,26 @@ public class GlobalExceptionHandler {
         ErrorResponse body = new ErrorResponse(403, "Seul un vendeur peut effectuer cette action", null);
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(body);
     }
-   
+
+    @ExceptionHandler(ProductNotFoundException.class)
+    public ResponseEntity<ErrorResponse> ProductNotFound(ProductNotFoundException e) {
+        ErrorResponse body = new ErrorResponse(404, "Impossible de trouver ce produit. Vérifiez les informations et réessayez.", null);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNoResourceFound(NoResourceFoundException e) {
+        ErrorResponse body = new ErrorResponse(404, "Impossible de trouver ce produit. Vérifiez les informations et réessayez.", null);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ErrorResponse> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException e) {
+        ErrorResponse body = new ErrorResponse(405, e.getMessage(), null);
+        return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).body(body);
+    }
+
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleExceptions(Exception e) {
         log.error("Erreur non gérée", e);
