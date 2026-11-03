@@ -1,5 +1,7 @@
 package com.buy.user_service.service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
@@ -10,9 +12,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import com.buy.user_service.dto.*;
 import com.buy.user_service.exception.EmailAlreadyUsedException;
 import com.buy.user_service.exception.InvalidCredentialsException;
+import com.buy.user_service.exception.InvalidRequestException;
 import com.buy.user_service.exception.UserNotFoundException;
 import com.buy.user_service.model.*;
 import com.buy.user_service.repository.UserRepository;
+
 import org.springframework.dao.DuplicateKeyException;
 
 @Service 
@@ -188,6 +192,24 @@ public class UserService {
             avatarService.deleteAvatar(avatar);
         }
     }
+
+    public List<PublicUserResponse> findAllSellers(List<String> ids) {
+        if (ids.isEmpty() || ids.size() > 50) {
+         throw new InvalidRequestException();
+        }
+
+
+        List<User> sellers = userRepository.findAllById(ids);
+        List<PublicUserResponse> publicSellerInfos = new ArrayList<PublicUserResponse>();
+
+
+        for (User seller : sellers) {
+            publicSellerInfos.add(new PublicUserResponse(seller.getId(), seller.getName(), seller.getAvatar()));
+        }
+
+        return  publicSellerInfos;
+    }
+
 
     //#endregion
 }

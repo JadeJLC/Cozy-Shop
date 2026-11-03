@@ -1,5 +1,7 @@
 package com.buy.user_service.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.buy.user_service.dto.AvatarResponse;
+import com.buy.user_service.dto.PublicUserResponse;
 import com.buy.user_service.dto.UpdateProfileRequest;
 import com.buy.user_service.dto.UserResponse;
 import com.buy.user_service.service.UserService;
@@ -64,6 +67,12 @@ public class UserController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void removeAvatar(Authentication authentication) {
         userService.removeAvatar(authentication.getName());
+    }
+
+    @GetMapping ("/public") List<PublicUserResponse> getSellersById(@RequestParam("ids") List<String> ids){
+
+       return userService.findAllSellers(ids);
+
     }
 
 }

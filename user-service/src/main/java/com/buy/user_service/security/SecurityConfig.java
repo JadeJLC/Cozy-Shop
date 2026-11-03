@@ -51,6 +51,7 @@ public class SecurityConfig {
         	.authorizeHttpRequests(authorize -> authorize
 				.requestMatchers(HttpMethod.POST, "/auth/register").permitAll()
 				.requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
+				.requestMatchers(HttpMethod.GET, "/users/public").permitAll()
 				.requestMatchers(HttpMethod.GET, "/users/*/avatar").permitAll()
 				.requestMatchers(HttpMethod.POST, "/users/me/avatar").hasRole("SELLER")
 				.requestMatchers(HttpMethod.DELETE, "/users/me/avatar").hasRole("SELLER")
