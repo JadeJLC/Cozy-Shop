@@ -37,7 +37,7 @@ public class SecurityConfig {
 			.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 			.exceptionHandling(ex -> ex.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
         	.authorizeHttpRequests(authorize -> authorize
-				.requestMatchers(HttpMethod.GET, "/media").permitAll()
+				.requestMatchers(HttpMethod.GET, "/media/product/*").permitAll()
 				.requestMatchers(HttpMethod.GET, "/media/*/file").permitAll()
             	.anyRequest().authenticated()
 				
