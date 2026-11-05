@@ -60,7 +60,7 @@
 ## 5. Sécurité transverse
 
 - [x] Secret JWT partagé via variable d'environnement
-- [ ] Revalidation du JWT dans chaque service
+- [x] Revalidation du JWT dans chaque service
 - [ ] Aucun mot de passe ni donnée sensible dans les réponses ou les logs
 - [ ] Validation côté serveur de toutes les entrées
 - [ ] Protection contre l'injection NoSQL
@@ -80,9 +80,9 @@
 
 ## 7. Tests
 
-- [ ] Rôles : client refusé, seller autorisé, seller non propriétaire refusé
+- [x] Rôles : client refusé, seller autorisé, seller non propriétaire refusé
 - [ ] Upload : fichier > 2 Mo, faux type, fausse extension, fichier valide
-- [ ] Authentification : inscription, login valide/invalide, token expiré/invalide
+- [x] Authentification : inscription, login valide/invalide, token expiré/invalide
 - [ ] Intégrité : cascade de suppression via Kafka, cohérence produit/médias
 - [ ] Tests unitaires (services) et d'intégration (contrôleurs, Testcontainers pour Mongo/Kafka)
 - [ ] Tests Angular (composants, guards, intercepteur)

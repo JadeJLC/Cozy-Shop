@@ -28,10 +28,6 @@ public class StorageService {
     @Value("${media.storage-dir}")
     private Path storagePath;
 
-    public void loadMedia() {
-
-    }
-
     private Path getFilePath(String filename) {
     Path folder = storagePath.toAbsolutePath().normalize();
     Path file = folder.resolve(filename).normalize();
@@ -49,7 +45,7 @@ public class StorageService {
         try {
             Files.deleteIfExists(getFilePath(filename));
         } catch (IOException e) {
-           throw new IllegalStateException("Impossible de supprimer l'avatar", e);
+           throw new IllegalStateException("Impossible de supprimer l'image", e);
         }
     }
 
@@ -86,7 +82,7 @@ public class StorageService {
                 Files.createDirectories(storagePath);
                 Files.copy(content, filePath);
             } catch(IOException e) {
-                throw new IllegalStateException("Impossible d'enregistrer l'avatar", e);
+                throw new IllegalStateException("Impossible d'enregistrer l'image", e);
             }
 
         return fileName;

@@ -1,6 +1,7 @@
 package com.buy.media_service.model;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
@@ -12,7 +13,7 @@ public class Media {
     @Id 
     private String id;
     @Field 
-    private  String imagePath;
-    @Field 
+    private String fileName;
+    @Field @Indexed 
     private String productId;
 }
