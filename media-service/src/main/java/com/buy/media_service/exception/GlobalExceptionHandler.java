@@ -101,6 +101,12 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(body);
     }
 
+    @ExceptionHandler(TooManyImagesException.class)
+    public ResponseEntity<ErrorResponse> handleTooManyImages(TooManyImagesException e) {
+        ErrorResponse body = new ErrorResponse(409, e.getMessage(), null);
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleExceptions(Exception e) {
         log.error("Erreur non gérée", e);
