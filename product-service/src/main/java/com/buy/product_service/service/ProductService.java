@@ -19,9 +19,11 @@ import com.buy.product_service.repository.ProductRepository;
 @Service 
 public class ProductService {
     private final ProductRepository productRepository;
+    private final ProductEventPublisher productEventPublisher;
 
-    public ProductService(ProductRepository productRepository) {
+    public ProductService(ProductRepository productRepository, ProductEventPublisher productEventPublisher) {
         this.productRepository = productRepository;
+        this.productEventPublisher = productEventPublisher;
     }
 
     private Product findProductIfExists(String id) {
@@ -92,6 +94,7 @@ public class ProductService {
         }
 
         productRepository.delete(product);
+        productEventPublisher.publishProductDeleted(productId);
     }
     
 }

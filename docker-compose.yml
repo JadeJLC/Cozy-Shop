@@ -10,7 +10,7 @@ services:
 
   kafka:
     image: apache/kafka
-    container_name: buy01_kafka
+    container_name: buy01-kafka
     ports:
       - "9092:9092"
     restart: unless-stopped
