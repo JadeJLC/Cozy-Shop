@@ -28,10 +28,6 @@ public class AvatarService {
     @Value("${avatar.storage-dir}")
     private Path storagePath;
 
-    public void loadAvatar() {
-
-    }
-
     private Path getFilePath(String filename) {
     Path folder = storagePath.toAbsolutePath().normalize();
     Path file = folder.resolve(filename).normalize();
