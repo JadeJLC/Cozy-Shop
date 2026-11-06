@@ -35,8 +35,6 @@ public class ProductClient {
             return productFound;            
         } catch (HttpClientErrorException.NotFound nf) {
             throw new ProductNotFoundException();
-        } catch (HttpClientErrorException ce){
-            throw new RuntimeException();
         } catch (RestClientException rc) {
             throw new ProductServiceUnavailableException();
         }

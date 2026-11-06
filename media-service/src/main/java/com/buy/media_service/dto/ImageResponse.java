@@ -1,6 +1,6 @@
 package com.buy.media_service.dto;
 
-public record ImageReponse(
+public record ImageResponse(
     String extension,
     byte[] rawData
 ) {

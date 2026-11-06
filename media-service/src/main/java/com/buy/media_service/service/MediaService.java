@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.buy.media_service.dto.MediaResponse;
-import com.buy.media_service.dto.ImageReponse;
+import com.buy.media_service.dto.ImageResponse;
 import com.buy.media_service.dto.ProductInfo;
 import com.buy.media_service.exception.MediaNotFoundException;
 import com.buy.media_service.exception.ProductIsNotYoursException;
@@ -24,7 +24,7 @@ public class MediaService {
     private final StorageService storageService;
 
     @Value ("${max-images-per-product}")
-    private static long maxImages;
+    private long maxImages;
     
     public MediaService(MediaRepository mediaRepository, ProductClient productClient, StorageService storageService) {
         this.mediaRepository = mediaRepository;
@@ -52,7 +52,7 @@ public class MediaService {
             throw new ProductIsNotYoursException();
         }
 
-        if (mediaRepository.countByProductId(productId) > maxImages) {
+        if (mediaRepository.countByProductId(productId) >= maxImages) {
             throw new TooManyImagesException();
         }
 
@@ -81,7 +81,7 @@ public class MediaService {
         return media.get();
     }
 
-    public ImageReponse getFile(String mediaId) {
+    public ImageResponse getFile(String mediaId) {
         Media media = findMediaIfExists(mediaId);
 
         String fileName = media.getFileName();
@@ -94,7 +94,7 @@ public class MediaService {
             extension = "jpeg";
         }
 
-        return new ImageReponse(extension, fileData);
+        return new ImageResponse(extension, fileData);
     }
 
     public void deleteImage(String userId, String mediaId) {

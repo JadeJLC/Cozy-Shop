@@ -2,10 +2,8 @@ package com.buy.media_service.dto;
 
 import java.util.Map;
 
-import jakarta.validation.constraints.NotBlank;
-
 public record ErrorResponse(
-    @NotBlank int status,
-    @NotBlank  String message, 
+    int status,
+    String message, 
     Map<String, String> errors
 ) {}
