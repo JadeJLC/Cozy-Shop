@@ -43,8 +43,8 @@
 - [x] Contrôle du vrai type d'image (contenu du fichier, pas seulement l'extension ou le Content-Type)
 - [x] Renommage des fichiers (UUID), protection contre le path traversal
 - [ ] Stockage dans un volume Docker
-- [ ] Vérification du propriétaire via product-service
-- [ ] Endpoints : upload, lister par `productId`, servir l'image, supprimer
+- [x] Vérification du propriétaire via product-service
+- [x] Endpoints : upload, lister par `productId`, servir l'image, supprimer
 - [x] Messages d'erreur clairs : mauvais type, fichier trop gros
 - [ ] Kafka : consommer `product.deleted`
 
