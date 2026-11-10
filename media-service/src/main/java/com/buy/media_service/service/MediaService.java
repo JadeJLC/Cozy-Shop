@@ -59,7 +59,7 @@ public class MediaService {
         String mediaName = storageService.saveUploadedFile(file);
 
         Media media = new Media();
-            media.setFileName(mediaName);
+            media.setImagePath(mediaName);
             media.setProductId(productId);
 
         try {
@@ -84,7 +84,7 @@ public class MediaService {
     public ImageResponse getFile(String mediaId) {
         Media media = findMediaIfExists(mediaId);
 
-        String fileName = media.getFileName();
+        String fileName = media.getImagePath();
 
         byte[] fileData = storageService.loadMedia(fileName);
         int index = fileName.lastIndexOf('.');
@@ -107,7 +107,8 @@ public class MediaService {
         }
 
         mediaRepository.delete(media);
-        storageService.deleteMedia(media.getFileName());
+        storageService.deleteMedia(media.getImagePath());
     }
+
 
 }

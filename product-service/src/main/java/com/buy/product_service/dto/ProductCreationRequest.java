@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 public record ProductCreationRequest(
     @NotBlank @Size(min = 3, max = 60) String name,
     @Size(max = 900) String description,
-    @DecimalMin("1.0") Double price,
+    @DecimalMin("0.1") Double price,
     @Min(1) Integer quantity
 ) {
     
