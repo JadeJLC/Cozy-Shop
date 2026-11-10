@@ -13,7 +13,7 @@ public class Media {
     @Id 
     private String id;
     @Field 
-    private String fileName;
+    private String imagePath;
     @Field @Indexed 
     private String productId;
 }

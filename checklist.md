@@ -21,7 +21,8 @@
 - [x] Avatar : upload réservé aux sellers
 - [x] Filtre JWT et configuration de sécurité
 - [x] Gestion d'erreurs globale (`@ControllerAdvice`)
-- [ ] Kafka : publier `user.deleted`
+- [x] Kafka : publier `user.deleted`
+- [ ] Stockage dans un volume Docker
 
 ## 2. product-service
 
@@ -33,7 +34,7 @@
 - [x] Le PUT ne peut pas changer le propriétaire
 - [x] Lecture : liste publique, détail public
 - [x] Endpoint interne pour que media-service vérifie le propriétaire
-- [ ] Kafka : consommer `user.deleted`, publier `product.deleted`
+- [x] Kafka : consommer `user.deleted`, publier `product.deleted`
 - [x] Erreurs : client qui crée un produit (403), seller qui touche le produit d'un autre (403)
 
 ## 3. media-service
@@ -43,10 +44,10 @@
 - [x] Contrôle du vrai type d'image (contenu du fichier, pas seulement l'extension ou le Content-Type)
 - [x] Renommage des fichiers (UUID), protection contre le path traversal
 - [ ] Stockage dans un volume Docker
-- [ ] Vérification du propriétaire via product-service
-- [ ] Endpoints : upload, lister par `productId`, servir l'image, supprimer
+- [x] Vérification du propriétaire via product-service
+- [x] Endpoints : upload, lister par `productId`, servir l'image, supprimer
 - [x] Messages d'erreur clairs : mauvais type, fichier trop gros
-- [ ] Kafka : consommer `product.deleted`
+- [x] Kafka : consommer `product.deleted`
 
 ## 4. api-gateway
 
@@ -81,9 +82,9 @@
 ## 7. Tests
 
 - [x] Rôles : client refusé, seller autorisé, seller non propriétaire refusé
-- [ ] Upload : fichier > 2 Mo, faux type, fausse extension, fichier valide
+- [x] Upload : fichier > 2 Mo, faux type, fausse extension, fichier valide
 - [x] Authentification : inscription, login valide/invalide, token expiré/invalide
-- [ ] Intégrité : cascade de suppression via Kafka, cohérence produit/médias
+- [x] Intégrité : cascade de suppression via Kafka, cohérence produit/médias
 - [ ] Tests unitaires (services) et d'intégration (contrôleurs, Testcontainers pour Mongo/Kafka)
 - [ ] Tests Angular (composants, guards, intercepteur)
 

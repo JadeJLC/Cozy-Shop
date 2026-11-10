@@ -24,11 +24,13 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private  final AvatarService avatarService;
+    private  final UserEventPublisher userEventPublisher;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, AvatarService avatarService) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, AvatarService avatarService, UserEventPublisher userEventPublisher) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.avatarService = avatarService;
+        this.userEventPublisher = userEventPublisher;
     }
 
     // #region ***** Helpers
@@ -145,6 +147,7 @@ public class UserService {
         String avatar = user.getAvatar();
 
         userRepository.delete(user);
+        userEventPublisher.publishUserDeleted(id);
         avatarService.deleteAvatar(avatar);
     }
 

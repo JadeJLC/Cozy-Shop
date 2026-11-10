@@ -8,7 +8,7 @@ public record ProductResponse(
     String description,
     Double price,
     Integer quantity,
-    String sellerId
+    String userId
 ) {
     public static ProductResponse from(Product product) {
         return new ProductResponse(
