@@ -5,9 +5,9 @@
 - [x] Repo : `user-service`, `product-service`, `media-service`, `api-gateway`, `front-end`, `docker-compose.yml`
 - [x] `.gitignore` racine (secrets, `node_modules`, `target`, fichiers uploadés)
 - [x] `docker-compose.yml` : MongoDB, Kafka (mode KRaft)
-- [ ] Ports : gateway 8080, user 8081, product 8082, media 8083
-- [ ] Une base Mongo par service
-- [ ] Config externalisée (secret JWT, URI Mongo, Kafka) via variables d'environnement, jamais en dur dans Git
+- [x] Ports : gateway 8080, user 8081, product 8082, media 8083
+- [x] Une base Mongo par service
+- [x] Config externalisée (secret JWT, URI Mongo, Kafka) via variables d'environnement, jamais en dur dans Git
 
 ## 1. user-service
 
@@ -51,10 +51,10 @@
 
 ## 4. api-gateway
 
-- [ ] Routes vers les 3 services
-- [ ] Validation JWT
-- [ ] Routes publiques : login, inscription, liste/détail produits, images
-- [ ] CORS, rate limiting sur le login
+- [x] Routes vers les 3 services
+- [x] Validation JWT
+- [x] Routes publiques : login, inscription, liste/détail produits, images
+- [x] CORS, rate limiting sur le login
 - [ ] HTTPS : certificat (auto-signé en dev, Let's Encrypt en prod)
 - [ ] Les services ne sont pas exposés directement (réseau Docker interne)
 
