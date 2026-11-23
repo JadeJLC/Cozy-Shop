@@ -1,0 +1,89 @@
+<main>
+  <section class="welcome-portal">
+    <h2>Bienvenue dans Cozy shop !</h2>
+    @if (!isLoggedin()) {
+      Explorez les créations en vente depuis le catalogue public. Pas besoin de compte pour faire du
+      lèche-vitrine&nbsp;!
+
+      <aside>
+        <button type="button">Créez un compte vendeur pour proposer vos produits</button>
+      </aside>
+    } @else if (isSeller()) {
+      Parcourez les autres produits ou gérez les vôtres en y ajoutant images et description. Fixez
+      vos prix vous-mêmes&nbsp;!
+
+      <aside>
+        <button type="button">Gérer vos produits en vente</button>
+      </aside>
+    } @else {
+      Parcourez les créations en vente sur la boutique depuis le catalogue. Achetez ce qui vous
+      plaît&nbsp;!
+
+      <aside>
+        <button type="button">Gérer votre compte personnel</button>
+      </aside>
+    }
+  </section>
+
+  <section class="product-list">
+    <h2>Liste des articles</h2>
+    @if (loading()) {
+      <p>Chargement…</p>
+    } @else if (error()) {
+      <p class="error">{{ error() }}</p>
+    } @else {
+      @for (product of products(); track product.id) {
+        @let seller = sellers().get(product.userId);
+        <article>
+          <h3>{{ product.name }}</h3>
+
+          @let images = medias().get(product.id) ?? [];
+          @let current = currentIndex(product.id);
+
+          <div class="product-images">
+            @if (images.length > 0) {
+              <img [src]="mediaUrl(images[current].id)" alt="Image de {{ product.name }}" />
+
+              @if (images.length > 1) {
+                <button
+                  type="button"
+                  class="product-images-prev"
+                  aria-label="Image précédente"
+                  (click)="showPrevious(product.id, images.length)"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  class="product-images-next"
+                  aria-label="Image suivante"
+                  (click)="showNext(product.id, images.length)"
+                >
+                  ›
+                </button>
+                <span class="product-images-counter">{{ current + 1 }} / {{ images.length }}</span>
+              }
+            }
+          </div>
+
+          <div class="product-description">{{ createPreview(product.description) }}</div>
+          <div class="product-price">{{ product.price }} €</div>
+
+          <div class="product-seller">
+            @if (seller) {
+              @if (seller.avatar) {
+                <div class="product-seller-avatar">
+                  <img [src]="avatarUrl(seller.id)" alt="Avatar de {{ seller.name }}" />
+                </div>
+              }
+              <span class="product-seller-name">{{ seller.name }}</span>
+            }
+            <button type="button">Voir les détails</button>
+          </div>
+        </article>
+      } @empty {
+        <p>Aucun produit en vente pour le moment.</p>
+      }
+    }
+  </section>
+</main>

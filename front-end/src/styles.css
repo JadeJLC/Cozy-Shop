@@ -1,1 +1,132 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --font-title: 'Risque', serif;
+  --font-decor: 'Yuyu', sans-serif;
+  --font-main: 'BJCree', serif;
+
+  --dark-green: #538262ff;
+  --dark-blue: rgb(30, 87, 90);
+  --medium-blue: #97c0c7ff;
+  --medium-green: #89bc74ff;
+  --light-blue: rgb(213, 241, 245);
+  --light-green: rgb(182, 223, 194);
+}
+
+body {
+  background-image: url('/images/background.jpg');
+  background-size: cover;
+  margin: 0px;
+}
+
+/* #region ***** Généralités */
+button {
+  padding: 5px 10px;
+  border-radius: 10px;
+  background-color: var(--light-blue);
+  border: 2px solid var(--medium-blue);
+
+  font-family: var(--font-decor);
+  font-size: 1.2em;
+  text-transform: uppercase;
+  color: var(--dark-blue);
+}
+
+button:hover {
+  cursor: pointer;
+  border-color: var(--dark-blue);
+}
+
+button.pressed {
+  transform: scale(0.91);
+}
+/* #endregion */
+
+/* #region ***** Header */
+header::before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
+
+  background-image: url('/images/header.jpg');
+}
+
+header {
+  background-color: var(--dark-green);
+  padding: 10px;
+  box-shadow: -4px 12px 50px -16px var(--dark-blue);
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  border-bottom-left-radius: 25px;
+  border-bottom-right-radius: 10px;
+  overflow: hidden;
+}
+
+header a img {
+  height: 50px;
+  filter: hue-rotate(160deg) brightness(1.75);
+  position: relative;
+  z-index: 2;
+}
+
+header h1 {
+  font-family: var(--font-title);
+  text-align: center;
+  flex: 1;
+  margin: 0px;
+
+  color: var(--medium-blue);
+  filter: brightness(1.1);
+
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+}
+
+header h1 span {
+  font-family: var(--font-main);
+  font-size: 0.4em;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background-color: var(--medium-green);
+  color: var(--light-green);
+  width: fit-content;
+  padding: 2px 5px;
+  border-radius: 5px;
+}
+
+header h1 span::before,
+header h1 span::after {
+  content: '•';
+  font-size: 1.3em;
+  text-shadow:
+    0 0 3px var(--light-blue),
+    0 0 5px var(--light-green);
+}
+
+.header-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* #endregion */
