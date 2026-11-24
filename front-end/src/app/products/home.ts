@@ -1,13 +1,13 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 
-import { avatarUrl, mediaUrl } from './api.config';
-import { Auth } from './services/auth';
-import { MediaApi } from './services/media-api';
-import { ProductApi } from './services/product-api';
-import { UserApi } from './services/user-api';
-import { Media, Product, PublicUser } from './models';
+import { avatarUrl, mediaUrl } from '../api.config';
+import { Auth } from '../services/auth';
+import { MediaApi } from '../services/media-api';
+import { ProductApi } from '../services/product-api';
+import { UserApi } from '../services/user-api';
+import { Media, Product, PublicUser } from '../models';
 
-import { pressEffect, openRegisterForm } from './public-functions';
+import { pressEffect, openRegisterForm } from '../public-functions';
 
 const PREVIEW_LENGTH = 100;
 

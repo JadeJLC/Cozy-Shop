@@ -68,10 +68,10 @@
 
 ## 6. Front Angular
 
-- [ ] `ng new`, structure en modules : auth, products, seller, media
+- [x] `ng new`, structure en modules
 - [ ] Pages sign-in et sign-up (choix client/seller, avatar pour les sellers)
 - [ ] Mise à jour du profil et de l'avatar
-- [ ] Liste publique des produits (sans filtre ni recherche)
+- [x] Liste publique des produits (sans filtre ni recherche)
 - [ ] Dashboard seller : créer/modifier/supprimer ses produits
 - [ ] Vue de gestion des médias : upload, suppression, contrôle de taille/type côté client
 - [ ] Intercepteur HTTP (JWT, gestion 401/403)
