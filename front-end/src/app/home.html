@@ -6,7 +6,9 @@
       lèche-vitrine&nbsp;!
 
       <aside>
-        <button type="button">Créez un compte vendeur pour proposer vos produits</button>
+        <button type="button" (click)="registerSeller($event.target, 'SELLER')">
+          Créez un compte vendeur pour proposer vos produits
+        </button>
       </aside>
     } @else if (isSeller()) {
       Parcourez les autres produits ou gérez les vôtres en y ajoutant images et description. Fixez
@@ -26,64 +28,45 @@
   </section>
 
   <section class="product-list">
-    <h2>Liste des articles</h2>
-    @if (loading()) {
-      <p>Chargement…</p>
-    } @else if (error()) {
-      <p class="error">{{ error() }}</p>
-    } @else {
-      @for (product of products(); track product.id) {
-        @let seller = sellers().get(product.userId);
-        <article>
-          <h3>{{ product.name }}</h3>
+    <h2>Parcourir la boutique</h2>
+    <div>
+      @if (loading()) {
+        <p>Chargement des produits en cours…</p>
+      } @else if (error()) {
+        <p class="error">{{ error() }}</p>
+      } @else {
+        @for (product of products(); track product.id) {
+          @let seller = sellers().get(product.userId);
+          <article>
+            <h3>{{ product.name }}</h3>
 
-          @let images = medias().get(product.id) ?? [];
-          @let current = currentIndex(product.id);
-
-          <div class="product-images">
-            @if (images.length > 0) {
-              <img [src]="mediaUrl(images[current].id)" alt="Image de {{ product.name }}" />
-
-              @if (images.length > 1) {
-                <button
-                  type="button"
-                  class="product-images-prev"
-                  aria-label="Image précédente"
-                  (click)="showPrevious(product.id, images.length)"
-                >
-                  ‹
-                </button>
-                <button
-                  type="button"
-                  class="product-images-next"
-                  aria-label="Image suivante"
-                  (click)="showNext(product.id, images.length)"
-                >
-                  ›
-                </button>
-                <span class="product-images-counter">{{ current + 1 }} / {{ images.length }}</span>
+            <div class="product-image">
+              @for (media of medias().get(product.id) ?? []; track media.id) {
+                <img [src]="mediaUrl(media.id)" alt="Image de {{ product.name }}" />
               }
-            }
-          </div>
+            </div>
 
-          <div class="product-description">{{ createPreview(product.description) }}</div>
-          <div class="product-price">{{ product.price }} €</div>
+            <div class="product-description">{{ createPreview(product.description) }}</div>
+            <div class="product-price">{{ product.price }} €</div>
 
-          <div class="product-seller">
-            @if (seller) {
-              @if (seller.avatar) {
-                <div class="product-seller-avatar">
-                  <img [src]="avatarUrl(seller.id)" alt="Avatar de {{ seller.name }}" />
-                </div>
+            <div class="product-seller">
+              @if (seller) {
+                @if (seller.avatar) {
+                  <div class="product-seller-avatar">
+                    <img [src]="avatarUrl(seller.id)" alt="Avatar de {{ seller.name }}" />
+                  </div>
+                }
+                <span class="product-seller-name">{{ seller.name }}</span>
               }
-              <span class="product-seller-name">{{ seller.name }}</span>
-            }
-            <button type="button">Voir les détails</button>
-          </div>
-        </article>
-      } @empty {
-        <p>Aucun produit en vente pour le moment.</p>
+              <button type="button" (click)="seeProductDetails($event.target, product.id)">
+                Voir les détails
+              </button>
+            </div>
+          </article>
+        } @empty {
+          <p>Aucun produit en vente pour le moment.</p>
+        }
       }
-    }
+    </div>
   </section>
 </main>

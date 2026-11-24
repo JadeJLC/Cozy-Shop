@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { Auth } from './services/auth';
+import { pressEffect, openRegisterForm } from './public-functions';
 
 @Component({
   selector: 'app-root',
@@ -13,33 +14,24 @@ export class App {
 
   private authService = inject(Auth);
 
-  handleButtonPressEffect(target: EventTarget | null) {
-    if (!target) return;
-
-    const button = target as HTMLElement;
-    button.classList.add('pressed');
-
-    setTimeout(() => {
-      button.classList.remove('pressed');
-    }, 150);
-  }
-
   public isLoggedin(): boolean {
     return this.authService.isLoggedIn();
   }
 
   public openLoginForm(target: EventTarget | null) {
-    this.handleButtonPressEffect(target);
+    pressEffect(target);
     console.log('Ouverture du formulaire de connexion');
   }
 
-  public openRegisterForm(target: EventTarget | null) {
-    this.handleButtonPressEffect(target);
+  public registerAccount(target: EventTarget | null) {
+    pressEffect(target);
     console.log("Ouverture du formulaire d'inscription");
+
+    openRegisterForm(target, 'DEFAULT');
   }
 
   public openProfile(target: EventTarget | null) {
-    this.handleButtonPressEffect(target);
+    pressEffect(target);
     console.log('Ouverture du profil');
   }
 }

@@ -1,14 +1,14 @@
 :root {
   --font-title: 'Risque', serif;
   --font-decor: 'Yuyu', sans-serif;
-  --font-main: 'BJCree', serif;
+  --font-main: 'M PLUS U', sans-serif;
 
-  --dark-green: #538262ff;
-  --dark-blue: rgb(30, 87, 90);
-  --medium-blue: #97c0c7ff;
-  --medium-green: #89bc74ff;
-  --light-blue: rgb(213, 241, 245);
-  --light-green: rgb(182, 223, 194);
+  --dark-green: #538262;
+  --dark-blue: #1e575a;
+  --medium-blue: #97c0c7;
+  --medium-green: #89bc74;
+  --light-blue: #d5f1f5;
+  --light-green: #b6dfc2;
 }
 
 body {
@@ -51,15 +51,20 @@ header::before {
   width: 100%;
   height: 100%;
   opacity: 0.6;
+  filter: brightness(0.8);
 
   background-image: url('/images/header.jpg');
 }
 
 header {
-  background-color: var(--dark-green);
+  /* background-color: var(--dark-green); */
   padding: 10px;
   box-shadow: -4px 12px 50px -16px var(--dark-blue);
-  position: relative;
+
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 999;
 
   display: flex;
   align-items: center;
@@ -129,4 +134,150 @@ header h1 span::after {
   z-index: 2;
 }
 
+/* #endregion */
+
+/* #region ***** Généralité */
+section {
+  background-color: var(--medium-blue);
+  opacity: 0.8;
+  color: var(--dark-blue);
+  border: 2px double var(--medium-green);
+  border-radius: 15px;
+  padding: 10px;
+  padding-left: 20px;
+  margin: 15px auto;
+  width: calc(90% - 30px);
+  font-family: var(--font-main);
+  backdrop-filter: blur(8px);
+}
+
+h2 {
+  font-family: var(--font-decor);
+  margin: 0px;
+  margin-bottom: 10px;
+  font-size: 1.8em;
+  font-style: italic;
+}
+/* #endregion */
+
+/* #region ***** Page d'accueil */
+.welcome-portal {
+  position: relative;
+  padding-bottom: 60px;
+}
+
+.welcome-portal aside {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+}
+
+.product-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 10px;
+}
+
+.product-list article {
+  background-color: rgba(255, 255, 255, 0.397);
+  padding: 15px;
+  border-radius: 10px;
+  min-width: 300px;
+  max-width: calc(33% - 30px);
+  flex: 1;
+}
+
+.product-list article h3 {
+  font-family: var(--font-title);
+  margin: 0px;
+  text-align: center;
+  font-size: 1.4em;
+
+  color: var(--light-blue);
+  text-shadow: 2px 2px 2px var(--dark-green);
+}
+
+.product-description {
+  font-size: 0.8em;
+  font-style: italic;
+  text-align: left;
+}
+
+.product-price {
+  background-color: var(--medium-green);
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 15px;
+  margin: 10px auto;
+}
+
+.product-image {
+  background-color: var(--light-blue);
+  border-radius: 10px;
+  margin: 5px;
+  height: 200px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.product-image::before {
+  content: '\1F3F7\FE0F';
+
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 70px;
+}
+
+.product-image:has(img)::before {
+  display: none;
+}
+
+.product-image img {
+  height: 100%;
+}
+
+.product-seller {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+
+  background-color: var(--light-blue);
+  height: 70px;
+  border-radius: 10px;
+  opacity: 0.7;
+
+  font-size: 0.8em;
+
+  position: relative;
+  top: 5px;
+}
+
+.product-seller::before {
+  content: 'Vendu par';
+  position: absolute;
+  top: -18px;
+  left: 10px;
+
+  font-size: 0.8em;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.product-seller-avatar {
+  width: 50px;
+  height: 50px;
+  background-color: var(--dark-green);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--medium-blue);
+  filter: brightness(1.1);
+}
+
+.product-seller-avatar img {
+  width: 100%;
+}
 /* #endregion */
