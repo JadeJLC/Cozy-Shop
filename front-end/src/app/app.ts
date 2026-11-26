@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Location } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 
 import { Auth } from './services/auth';
 import { pressEffect, openRegisterForm } from './public-functions';
@@ -14,6 +14,7 @@ export class App {
   protected readonly title = signal('Cozy shop');
 
   private authService = inject(Auth);
+  private router = inject(Router);
 
   constructor(private location: Location) {}
 
@@ -34,8 +35,7 @@ export class App {
   public registerAccount(target: EventTarget | null) {
     pressEffect(target);
     console.log("Ouverture du formulaire d'inscription");
-
-    openRegisterForm(target, 'DEFAULT');
+    openRegisterForm(target, 'CLIENT', this.router);
   }
 
   public openProfile(target: EventTarget | null) {

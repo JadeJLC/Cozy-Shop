@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, computed } from '@angular/core';
 import { ProductApi } from '../services/product-api';
 import { MediaApi } from '../services/media-api';
 import { Media, Product, PublicUser } from '../models';
@@ -6,6 +6,8 @@ import { UserApi } from '../services/user-api';
 import { ActivatedRoute } from '@angular/router';
 
 import { avatarUrl, mediaUrl } from '../api.config';
+import { Auth } from '../services/auth';
+import { pressEffect } from '../public-functions';
 
 @Component({
   selector: 'app-product',
@@ -15,14 +17,20 @@ export class ProductPage implements OnInit {
   private productApi = inject(ProductApi);
   private mediaApi = inject(MediaApi);
   private userApi = inject(UserApi);
+  private auth = inject(Auth);
 
   readonly medias = signal<Map<string, Media[]>>(new Map());
   readonly seller = signal<PublicUser>({ id: '', name: '', avatar: '' });
-  readonly loading = signal(true);
   readonly error = signal<string | null>(null);
 
   protected readonly mediaUrl = mediaUrl;
   protected readonly avatarUrl = avatarUrl;
+  protected editing = false;
+
+  readonly isSelf = computed(() => {
+    const me = this.auth.userId();
+    return me !== null && me === this.product()?.userId;
+  });
 
   private readonly imageIndexes = signal<Map<string, number>>(new Map());
 
@@ -39,27 +47,29 @@ export class ProductPage implements OnInit {
     const productId = this.route.snapshot.paramMap.get('id');
     if (!productId) {
       this.error.set('Produit introuvable.');
-      this.loading.set(false);
       return;
     }
     this.productApi.getById(productId).subscribe({
       next: (product) => {
         this.product.set(product);
-        this.loading.set(false);
         this.loadSeller(product);
         this.loadMedias(product);
       },
       error: () => {
         this.error.set('Impossible de charger les produits pour le moment.');
-        this.loading.set(false);
       },
     });
+  }
+
+  public editArticlePage(target: EventTarget | null): void {
+    pressEffect(target);
+    this.editing = !this.editing;
   }
 
   private loadSeller(product: Product): void {
     this.userApi.getUser(product.userId).subscribe({
       next: (user) => this.seller.set(user ?? { id: '', name: '', avatar: '' }),
-      error: () => {},
+      error: () => this.error.set('Impossible de charger le vendeur.'),
     });
   }
 

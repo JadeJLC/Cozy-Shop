@@ -5,10 +5,13 @@ export function pressEffect(target: EventTarget | null): void {
   setTimeout(() => target.classList.remove('pressed'), 150);
 }
 
-export function openRegisterForm(target: EventTarget | null, type: String) {
-  if (type == 'SELLER') {
-    console.log("Création d'un compte en mode vendeur par défaut");
-  } else {
-    console.log("Création d'un compte de base (mode client)");
-  }
+import { Router } from '@angular/router';
+import { Role } from './models';
+
+export function openRegisterForm(target: EventTarget | null, type: Role, router: Router) {
+  pressEffect(target);
+
+  router.navigate(['/register'], {
+    state: { returnUrl: router.url, role: type },
+  });
 }

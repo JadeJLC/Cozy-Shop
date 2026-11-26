@@ -9,7 +9,6 @@ import { Media, Product, PublicUser } from '../models';
 
 import { pressEffect, openRegisterForm } from '../public-functions';
 import { Router } from '@angular/router';
-import { Location } from '@angular/common';
 
 const PREVIEW_LENGTH = 100;
 
@@ -58,10 +57,10 @@ export class Home implements OnInit {
     }
   }
 
-  public registerSeller(target: EventTarget | null, type: String) {
+  public registerSeller(target: EventTarget | null) {
     pressEffect(target);
     console.log("Ouverture du formulaire d'inscription");
-    openRegisterForm(target, type);
+    openRegisterForm(target, 'SELLER', this.router);
   }
 
   public seeProductDetails(target: EventTarget | null, productId: String) {

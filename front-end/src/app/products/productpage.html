@@ -1,52 +1,61 @@
 <main>
-  <section class="product-page">
-    @let images = medias().get(product().id) ?? [];
-    @let current = currentIndex(product().id);
+  @if (!seller().id) {
+    <p>Chargement…</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else {
+    <section class="product-page" [class.editing]="editing">
+      @let images = medias().get(product().id) ?? [];
+      @let current = currentIndex(product().id);
 
-    <div class="product-image">
-      @if (images.length > 0) {
-        <img [src]="mediaUrl(images[current].id)" alt="Image de {{ product().name }}" />
+      <div class="product-image">
+        @if (images.length > 0) {
+          <img [src]="mediaUrl(images[current].id)" alt="Image de {{ product().name }}" />
 
-        @if (images.length > 1) {
-          <button
-            type="button"
-            class="product-images-prev"
-            aria-label="Image précédente"
-            (click)="showPrevious(product().id, images.length)"
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            class="product-images-next"
-            aria-label="Image suivante"
-            (click)="showNext(product().id, images.length)"
-          >
-            ›
-          </button>
-          <span class="product-images-counter">{{ current + 1 }} / {{ images.length }}</span>
+          @if (images.length > 1) {
+            <button
+              type="button"
+              class="product-images-prev"
+              aria-label="Image précédente"
+              (click)="showPrevious(product().id, images.length)"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              class="product-images-next"
+              aria-label="Image suivante"
+              (click)="showNext(product().id, images.length)"
+            >
+              ›
+            </button>
+            <span class="product-images-counter">{{ current + 1 }} / {{ images.length }}</span>
+          }
         }
-      }
-    </div>
-
-    <h1>{{ product().name }}</h1>
-
-    <div class="product-description">{{ product().description }}</div>
-
-    <div class="product-count">
-      <span>Restant : {{ product().quantity }} </span>
-      <button type="button">Acheter le produit</button>
-      <span>Prix unitaire : {{ product().price }}€</span>
-    </div>
-  </section>
-
-  @if (seller() != null) {
-    <section class="product-soldby">
-      <div class="product-seller-avatar">
-        <img [src]="avatarUrl(seller().id)" alt="Avatar de {{ seller().name }}" />
       </div>
+
+      <h1>{{ product().name }}</h1>
+
+      <div class="product-description">{{ product().description }}</div>
+
+      <div class="product-count">
+        <span>Restant : {{ product().quantity }} </span>
+        <button type="button">Acheter le produit</button>
+        <span>Prix unitaire : {{ product().price }}€</span>
+      </div>
+    </section>
+
+    <section class="product-soldby">
+      @if (seller().avatar) {
+        <div class="product-seller-avatar">
+          <img [src]="avatarUrl(seller().id)" alt="Avatar de {{ seller().name }}" />
+        </div>
+      }
       <span>Vendu par {{ seller().name }}</span>
-      <button type="button">Voir ses autres articles</button>
+      @if (isSelf()) {
+        <button type="button" (click)="editArticlePage($event.target)">Modifier l'article</button>
+      }
+      <!-- <button type="button">Voir ses autres articles</button> -->
     </section>
   }
 </main>

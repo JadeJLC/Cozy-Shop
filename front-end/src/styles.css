@@ -18,6 +18,10 @@ body {
 }
 
 /* #region ***** Généralités */
+.hidden {
+  display: none;
+}
+
 button {
   padding: 5px 10px;
   border-radius: 10px;
@@ -37,6 +41,106 @@ button:hover {
 
 button.pressed {
   transform: scale(0.91);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+input,
+select {
+  background-color: var(--light-blue);
+  border: 2px solid var(--medium-green);
+  padding: 5px 10px;
+  border-radius: 10px;
+
+  color: var(--dark-blue);
+  font-size: 1.1em;
+  font-family: var(--font-main);
+}
+
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  /* La liste déroulante */
+  ::picker(select) {
+    background-color: var(--light-blue);
+    border: 2px solid var(--medium-green);
+    border-radius: 10px;
+    padding: 4px;
+    margin-top: 4px; /* petit écart avec le select */
+    box-shadow: 0 6px 20px -8px var(--dark-blue);
+  }
+
+  /* Les choix */
+  option {
+    padding: 5px 10px;
+    border-radius: 6px;
+    color: var(--dark-blue);
+    font-family: var(--font-main);
+    font-size: 1.1em;
+    cursor: pointer;
+  }
+
+  option:hover,
+  option:focus-visible {
+    background-color: var(--light-green);
+  }
+
+  /* Le choix actuellement sélectionné */
+  option:checked {
+    background-color: var(--medium-green);
+  }
+
+  /* Retire la coche affichée par défaut sur l'option choisie */
+  option::checkmark {
+    display: none;
+  }
+}
+/* #endregion */
+
+/* #region ***** Popups */
+.popup-wrapper {
+  width: 100vw;
+  height: 100vh;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  background-color: #10484b7c;
+  color: var(--dark-blue);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-wrapper > div {
+  width: calc(50% - 30px);
+  min-width: 400px;
+  padding: 15px;
+  text-align: center;
+  background-color: var(--light-green);
+  border: 2px solid var(--medium-green);
+  border-radius: 15px;
+
+  opacity: 0.85;
+  backdrop-filter: blur(8px);
+}
+
+.popup-wrapper h2 {
+  color: var(--dark-green);
+  font-size: 1.8em;
+}
+
+.popup-wrapper button {
+  margin-top: 10px;
 }
 /* #endregion */
 
@@ -137,7 +241,7 @@ header h1 span::after {
 .back-button {
   position: fixed;
   top: 130px;
-  left: 15px;
+  left: 10px;
   font-weight: 700;
 }
 
@@ -313,7 +417,7 @@ h2 {
   border-color: var(--dark-green);
 }
 
-.product-page h1 {
+section h1 {
   font-family: var(--font-title);
   margin: 0px;
   margin-bottom: 5px;
@@ -327,8 +431,8 @@ h2 {
   gap: 10px;
 }
 
-.product-page h1::before,
-.product-page h1::after {
+section h1::before,
+section h1::after {
   content: '•';
   text-shadow:
     0 0 3px var(--light-blue),
@@ -363,5 +467,61 @@ h2 {
 
 .product-count button {
   font-size: 1.5em;
+}
+/* #endregion */
+
+/* #region ***** Formulaires */
+
+.form-page fieldset {
+  border: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  gap: 10px;
+
+  margin: 10px;
+}
+
+.form-page label {
+  font-weight: 600;
+}
+
+.form-page fieldset div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  flex: 1;
+}
+
+.form-page input,
+.form-page select {
+  width: calc(90% - 30px);
+  box-sizing: border-box;
+}
+
+.form-page .error {
+  font-size: 0.9em;
+  font-style: italic;
+  color: rgb(85, 5, 5);
+  margin: 0px;
+}
+
+.details {
+  font-size: 0.8em;
+  font-style: italic;
+  color: var(--dark-blue);
+}
+
+.form-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid var(--dark-green);
+  border-radius: 15px;
 }
 /* #endregion */
