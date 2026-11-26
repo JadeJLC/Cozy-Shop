@@ -134,6 +134,18 @@ header h1 span::after {
   z-index: 2;
 }
 
+.back-button {
+  position: fixed;
+  top: 130px;
+  left: 15px;
+  font-weight: 700;
+}
+
+.back-button button {
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
 /* #endregion */
 
 /* #region ***** Généralité */
@@ -278,5 +290,78 @@ h2 {
 
 .product-seller-avatar img {
   width: 100%;
+}
+/* #endregion */
+
+/* #region *****Page d'un produit */
+.product-soldby {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+
+  background-color: var(--light-blue);
+}
+
+.product-soldby button {
+  margin-left: auto;
+  color: var(--light-blue);
+  background-color: var(--dark-blue);
+}
+
+.product-soldby button:hover {
+  border-color: var(--dark-green);
+}
+
+.product-page h1 {
+  font-family: var(--font-title);
+  margin: 0px;
+  margin-bottom: 5px;
+  text-shadow:
+    0 0 3px var(--light-blue),
+    0 0 5px var(--light-green);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.product-page h1::before,
+.product-page h1::after {
+  content: '•';
+  text-shadow:
+    0 0 3px var(--light-blue),
+    0 0 5px var(--light-green);
+  margin-top: 3px;
+}
+
+.product-page .product-description {
+  margin: 10px;
+  background-color: rgba(255, 255, 255, 0.192);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.product-page .product-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin: 15px;
+  margin-top: 25px;
+}
+
+.product-page .product-count span {
+  background-color: var(--medium-green);
+  padding: 10px;
+  font-size: 1.3em;
+  font-family: var(--font-title);
+  border-radius: 10px;
+}
+
+.product-count button {
+  font-size: 1.5em;
 }
 /* #endregion */

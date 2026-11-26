@@ -20,4 +20,14 @@
   </div>
 </header>
 
+<aside class="back-button">
+  <button
+    type="button"
+    (click)="backToPreviousPage($event.target)"
+    title="Retour à la page précédente"
+  >
+    ←
+  </button>
+</aside>
+
 <router-outlet />

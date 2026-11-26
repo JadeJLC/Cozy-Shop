@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { Location } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 
 import { Auth } from './services/auth';
@@ -13,6 +14,13 @@ export class App {
   protected readonly title = signal('Cozy shop');
 
   private authService = inject(Auth);
+
+  constructor(private location: Location) {}
+
+  backToPreviousPage(target: EventTarget | null) {
+    pressEffect(target);
+    this.location.back();
+  }
 
   public isLoggedin(): boolean {
     return this.authService.isLoggedIn();

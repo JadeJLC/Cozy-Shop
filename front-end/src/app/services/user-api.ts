@@ -34,7 +34,7 @@ export class UserApi {
     return this.http.delete<void>(`${this.url}/me/avatar`);
   }
 
-  // Nom et avatar de plusieurs vendeurs, en découpant par paquets de 20
+  // Nom et avatar de plusieurs vendeurs, en découpant par paquets
   getPublic(ids: string[]): Observable<PublicUser[]> {
     const unique = [...new Set(ids)];
     if (unique.length === 0) {
@@ -51,5 +51,9 @@ export class UserApi {
         this.http.get<PublicUser[]>(`${this.url}/public`, { params: { ids: chunk.join(',') } }),
       ),
     ).pipe(map((results) => results.flat()));
+  }
+
+  getUser(id: string): Observable<PublicUser> {
+    return this.getPublic([id]).pipe(map((users) => users[0]));
   }
 }

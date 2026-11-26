@@ -8,6 +8,8 @@ import { UserApi } from '../services/user-api';
 import { Media, Product, PublicUser } from '../models';
 
 import { pressEffect, openRegisterForm } from '../public-functions';
+import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 const PREVIEW_LENGTH = 100;
 
@@ -20,6 +22,8 @@ export class Home implements OnInit {
   private mediaApi = inject(MediaApi);
   private userApi = inject(UserApi);
   private auth = inject(Auth);
+
+  private readonly router = inject(Router);
 
   protected readonly mediaUrl = mediaUrl;
   protected readonly avatarUrl = avatarUrl;
@@ -60,9 +64,11 @@ export class Home implements OnInit {
     openRegisterForm(target, type);
   }
 
-  public seeProductDetails(target: EventTarget | null, productiId: String) {
+  public seeProductDetails(target: EventTarget | null, productId: String) {
     pressEffect(target);
-    console.log('Affichage de la page du produit');
+    const productPath: String = '/product/' + productId;
+    this.router.navigate([productPath]);
+    console.log('Affichage de la page du produit ' + productPath);
   }
 
   private loadSellers(products: Product[]): void {
