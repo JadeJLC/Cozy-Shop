@@ -86,6 +86,12 @@ public class ProductService {
         return productList;
     }
 
+    public List<ProductResponse> getProductsByUserId(String userId) {
+        return productRepository.findByUserId(userId).stream()
+                .map(ProductResponse::from)
+                .toList();
+    }
+
     public void deleteProduct(String userId, String productId) {
         Product product = findProductIfExists(productId);
 

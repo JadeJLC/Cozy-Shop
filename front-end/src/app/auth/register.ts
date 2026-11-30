@@ -61,11 +61,18 @@ export class Register implements OnInit {
 
   protected readonly error = signal<FormError | null>(null);
 
+  private AUTH_ROUTES = ['/login', '/register'];
+
   ngOnInit(): void {
     const state = history.state as { returnUrl?: string; role?: Role };
+    const url = state.returnUrl;
 
-    if (state.returnUrl?.startsWith('/') && !state.returnUrl.startsWith('//')) {
-      this.returnUrl = state.returnUrl;
+    if (
+      url?.startsWith('/') &&
+      !url.startsWith('//') &&
+      !this.AUTH_ROUTES.some((r) => url.startsWith(r))
+    ) {
+      this.returnUrl = url;
     }
     if (state.role === 'SELLER') {
       this.userRole.set('SELLER');
@@ -126,6 +133,6 @@ export class Register implements OnInit {
   public confirmRegistration(target: EventTarget | null) {
     pressEffect(target);
     this.showPopup.set(false);
-    this.router.navigateByUrl(this.returnUrl);
+    this.router.navigateByUrl(this.returnUrl, { replaceUrl: true });
   }
 }

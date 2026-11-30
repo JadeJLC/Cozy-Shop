@@ -67,7 +67,6 @@ export class Home implements OnInit {
     pressEffect(target);
     const productPath: String = '/product/' + productId;
     this.router.navigate([productPath]);
-    console.log('Affichage de la page du produit ' + productPath);
   }
 
   private loadSellers(products: Product[]): void {

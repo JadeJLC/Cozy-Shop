@@ -20,12 +20,14 @@ export class ProductPage implements OnInit {
   private auth = inject(Auth);
 
   readonly medias = signal<Map<string, Media[]>>(new Map());
-  readonly seller = signal<PublicUser>({ id: '', name: '', avatar: '' });
+  readonly seller = signal<PublicUser>({ id: '', name: '', avatar: '', role: 'CLIENT' });
   readonly error = signal<string | null>(null);
 
   protected readonly mediaUrl = mediaUrl;
   protected readonly avatarUrl = avatarUrl;
   protected editing = false;
+
+  private route = inject(ActivatedRoute);
 
   readonly isSelf = computed(() => {
     const me = this.auth.userId();
@@ -95,6 +97,4 @@ export class ProductPage implements OnInit {
   private moveTo(productId: string, index: number): void {
     this.imageIndexes.update((map) => new Map(map).set(productId, index));
   }
-
-  private route = inject(ActivatedRoute);
 }

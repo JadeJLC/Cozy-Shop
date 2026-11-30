@@ -23,3 +23,9 @@ export function openLoginForm(target: EventTarget | null, router: Router) {
     state: { returnUrl: router.url },
   });
 }
+
+export function openProfilePage(target: EventTarget | null, userId: string, router: Router) {
+  pressEffect(target);
+  const profilePath: String = '/profile/' + userId;
+  router.navigate([profilePath]);
+}

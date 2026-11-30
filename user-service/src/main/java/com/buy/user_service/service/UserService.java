@@ -207,7 +207,7 @@ public class UserService {
 
 
         for (User seller : sellers) {
-            publicSellerInfos.add(new PublicUserResponse(seller.getId(), seller.getName(), seller.getAvatar()));
+            publicSellerInfos.add(new PublicUserResponse(seller.getId(), seller.getName(), seller.getAvatar(), seller.getRole()));
         }
 
         return  publicSellerInfos;

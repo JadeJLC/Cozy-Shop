@@ -3,7 +3,7 @@ import { Location } from '@angular/common';
 import { Router, RouterOutlet } from '@angular/router';
 
 import { Auth } from './services/auth';
-import { pressEffect, openRegisterForm, openLoginForm } from './public-functions';
+import { pressEffect, openRegisterForm, openLoginForm, openProfilePage } from './public-functions';
 
 @Component({
   selector: 'app-root',
@@ -28,18 +28,17 @@ export class App {
   }
 
   public loginAccount(target: EventTarget | null) {
-    pressEffect(target);
     openLoginForm(target, this.router);
   }
 
   public registerAccount(target: EventTarget | null) {
-    pressEffect(target);
-    console.log("Ouverture du formulaire d'inscription");
     openRegisterForm(target, 'CLIENT', this.router);
   }
 
   public openProfile(target: EventTarget | null) {
-    pressEffect(target);
+    const userId = this.authService.userId();
+    if (!userId) return;
+    openProfilePage(target, userId, this.router);
     console.log('Ouverture du profil');
   }
 }

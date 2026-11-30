@@ -17,6 +17,10 @@ export class ProductApi {
     return this.http.get<Product>(`${this.url}/${id}`);
   }
 
+  getBySeller(userId: string): Observable<Product[]> {
+    return this.http.get<Product[]>(this.url, { params: { userId } });
+  }
+
   create(product: ProductForm): Observable<Product> {
     return this.http.post<Product>(this.url, product);
   }

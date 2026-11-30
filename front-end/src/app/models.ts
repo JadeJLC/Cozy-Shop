@@ -12,6 +12,7 @@ export interface PublicUser {
   id: string;
   name: string;
   avatar: string | null;
+  role: Role;
 }
 
 export interface Product {
