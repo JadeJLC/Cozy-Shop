@@ -51,7 +51,10 @@
           <img [src]="avatarUrl(seller().id)" alt="Avatar de {{ seller().name }}" />
         </div>
       }
-      <span>Vendu par {{ seller().name }}</span>
+      <span>
+        Vendu par
+        <a [routerLink]="['/profile', seller().id]">{{ seller().name }}</a>
+      </span>
       @if (isSelf()) {
         <button type="button" (click)="editArticlePage($event.target)">Modifier l'article</button>
       }

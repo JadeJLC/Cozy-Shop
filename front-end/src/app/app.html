@@ -6,13 +6,14 @@
       @if (!isLoggedin()) {
         Catalogue public
       } @else {
-        Connecté en tant que
+        Connecté en tant que {{ username() }}
       }
     </span>
   </h1>
   <div class="header-buttons">
     @if (isLoggedin()) {
       <button type="button" (click)="openProfile($event.target)">Voir mon profil</button>
+      <button type="button" (click)="logoutAccount($event.target)">Déconnexion</button>
     } @else {
       <button type="button" (click)="loginAccount($event.target)">Connexion</button>
       <button type="button" (click)="registerAccount($event.target)">Inscription</button>

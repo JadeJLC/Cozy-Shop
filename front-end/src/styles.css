@@ -21,6 +21,20 @@ main {
   margin-left: 30px;
 }
 
+a {
+  color: lch(from var(--dark-blue) calc(l - 20) c h);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: var(--dark-blue);
+  letter-spacing: 0.1em;
+  font-style: italic;
+}
+
 /* #region ***** Généralités */
 .hidden {
   display: none !important;
@@ -145,6 +159,9 @@ select {
 
 .popup-wrapper button {
   margin-top: 10px;
+  display: block;
+  margin: auto;
+  margin-top: 20px;
 }
 /* #endregion */
 
@@ -558,11 +575,15 @@ section h1::after {
   text-align: center;
 }
 
-.public-profile {
+.public-profile:not(:last-child) {
   grid-column: 1;
   grid-row: 2 / span 2;
 
   min-width: 250px;
+}
+
+.public-profile:last-child {
+  grid-column: span 2 / span 2;
 }
 
 .profile-form {
@@ -599,7 +620,9 @@ section h1::after {
 .profile-avatar {
   width: auto;
   max-width: 120px;
+  height: 120px;
   aspect-ratio: 1;
+  overflow: hidden;
 
   border-radius: 50%;
   margin: auto;
@@ -654,4 +677,64 @@ section h1::after {
   color: var(--dark-green);
 }
 
+.profile-products div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.profile-products article {
+  background-color: var(--light-blue);
+  border: 2px solid var(--dark-blue);
+  border-radius: 15px;
+  padding: 5px 10px;
+  font-size: 0.8em;
+  flex: 1;
+}
+
+.profile-products .product-price {
+  margin: 5px auto;
+}
+
+.profile-products h3 {
+  margin: 5px;
+  text-align: center;
+  white-space: nowrap;
+
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.success {
+  color: var(--dark-green);
+  text-align: center;
+  text-shadow:
+    0 0 3px var(--light-blue),
+    0 0 5px var(--light-green);
+}
+
+.avatar-manager .details {
+  display: block;
+}
+
+.profile-page:has(.profile-form) .profile-products {
+  grid-column: span 2 / span 2;
+}
+
+.avatar-manager {
+  text-align: center;
+}
+
+.avatar-manager input::file-selector-button {
+  border-radius: 10px;
+  background-color: var(--light-green);
+  border: 1px solid var(--dark-green);
+  color: var(--dark-blue);
+  font-style: italic;
+  font-size: 0.9em;
+  margin-bottom: 3px;
+  margin-right: 10px;
+}
 /* #endregion */

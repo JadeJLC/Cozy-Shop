@@ -3,7 +3,7 @@ import { ProductApi } from '../services/product-api';
 import { MediaApi } from '../services/media-api';
 import { Media, Product, PublicUser } from '../models';
 import { UserApi } from '../services/user-api';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { avatarUrl, mediaUrl } from '../api.config';
 import { Auth } from '../services/auth';
@@ -11,6 +11,7 @@ import { pressEffect } from '../public-functions';
 
 @Component({
   selector: 'app-product',
+  imports: [RouterLink],
   templateUrl: './productpage.html',
 })
 export class ProductPage implements OnInit {

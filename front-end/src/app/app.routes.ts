@@ -30,6 +30,6 @@ export const routes: Routes = [
   { path: 'product/:id', component: ProductPage },
   { path: 'register', component: Register, canActivate: [guestGuard] },
   { path: 'login', component: Login, canActivate: [guestGuard] },
-  { path: 'profile/:id', component: Profile, canActivate: [loggedInGuard] },
+  { path: 'profile/:id', component: Profile },
   { path: '**', redirectTo: '' },
 ];

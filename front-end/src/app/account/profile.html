@@ -25,10 +25,10 @@
         @if (avatarUrl(); as url) {
           <img [src]="url" alt="Avatar de {{ user().name }}" />
         } @else {
-          <span>{{ user().name[0] }} Z</span>
+          <span>{{ user().name[0] }}</span>
         }
       </div>
-      <h3>{{ user().name }} Zoé</h3>
+      <h3>{{ user().name }}</h3>
       <p [class.client]="!isSeller()">
         @if (isSeller()) {
           Vendeur
@@ -37,27 +37,6 @@
         }
       </p>
     </div>
-
-    @if (isSeller()) {
-      <div>
-        <!-- Produits du vendeur -->
-        <h2>Produits en vente</h2>
-        @for (product of products(); track product.id) {
-          <article>
-            <h3>
-              <a [routerLink]="['/product', product.id]">{{ product.name }}</a>
-            </h3>
-            <div class="product-price">{{ product.price }} €</div>
-          </article>
-        } @empty {
-          <p>Aucun produit en vente.</p>
-        }
-      </div>
-
-      @if (isMe()) {
-        <button type="button">Gérer mes produits</button>
-      }
-    }
   </section>
 
   @if (isMe()) {
@@ -146,6 +125,31 @@
           <button type="button" (click)="confirmDeleteAccount($event.target)">
             Oui, supprimer définitivement
           </button>
+        </div>
+      }
+    </section>
+  }
+
+  @if (isSeller()) {
+    <section class="profile-products">
+      <h2>Produits en vente</h2>
+      <div>
+        <!-- Produits du vendeur -->
+        @for (product of products(); track product.id) {
+          <article>
+            <h3>
+              <a [routerLink]="['/product', product.id]">{{ product.name }}</a>
+            </h3>
+            <div class="product-price">{{ product.price }} €</div>
+          </article>
+        } @empty {
+          <p>Aucun produit en vente.</p>
+        }
+      </div>
+
+      @if (isMe()) {
+        <div class="form-buttons">
+          <button type="button">Gérer mes produits</button>
         </div>
       }
     </section>
