@@ -15,3 +15,11 @@ export function openRegisterForm(target: EventTarget | null, type: Role, router:
     state: { returnUrl: router.url, role: type },
   });
 }
+
+export function openLoginForm(target: EventTarget | null, router: Router) {
+  pressEffect(target);
+
+  router.navigate(['/login'], {
+    state: { returnUrl: router.url },
+  });
+}

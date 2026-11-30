@@ -67,3 +67,8 @@ export interface TokenClaims {
   role: Role;
   exp: number;
 }
+
+export interface FormError {
+  code: number;
+  message: string;
+}

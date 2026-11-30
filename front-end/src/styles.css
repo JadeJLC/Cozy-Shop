@@ -17,9 +17,13 @@ body {
   margin: 0px;
 }
 
+main {
+  margin-left: 30px;
+}
+
 /* #region ***** Généralités */
 .hidden {
-  display: none;
+  display: none !important;
 }
 
 button {
@@ -523,5 +527,15 @@ section h1::after {
   padding-top: 20px;
   border-top: 2px solid var(--dark-green);
   border-radius: 15px;
+}
+
+.form-error {
+  background-color: rgba(202, 22, 22, 0.726);
+  color: rgb(68, 6, 6);
+  border-color: darkred;
+}
+
+.form-error h2 {
+  text-align: center;
 }
 /* #endregion */

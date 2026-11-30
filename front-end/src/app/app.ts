@@ -3,7 +3,7 @@ import { Location } from '@angular/common';
 import { Router, RouterOutlet } from '@angular/router';
 
 import { Auth } from './services/auth';
-import { pressEffect, openRegisterForm } from './public-functions';
+import { pressEffect, openRegisterForm, openLoginForm } from './public-functions';
 
 @Component({
   selector: 'app-root',
@@ -27,9 +27,9 @@ export class App {
     return this.authService.isLoggedIn();
   }
 
-  public openLoginForm(target: EventTarget | null) {
+  public loginAccount(target: EventTarget | null) {
     pressEffect(target);
-    console.log('Ouverture du formulaire de connexion');
+    openLoginForm(target, this.router);
   }
 
   public registerAccount(target: EventTarget | null) {
