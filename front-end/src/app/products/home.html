@@ -31,9 +31,9 @@
     <h2>Parcourir la boutique</h2>
     <div>
       @if (loading()) {
-        <p>Chargement des produits en cours…</p>
+        <section>Chargement des produits en cours…</section>
       } @else if (error()) {
-        <p class="error">{{ error() }}</p>
+        <section class="form-error">{{ error() }}</section>
       } @else {
         @for (product of products(); track product.id) {
           @let seller = sellers().get(product.userId);

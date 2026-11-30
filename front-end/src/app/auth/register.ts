@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 
 import { Auth } from '../services/auth';
-import { FormError, Media, Product, PublicUser, RegisterRequest, Role, User } from '../models';
+import { FormError, RegisterRequest, Role, User } from '../models';
 
 import { openLoginForm, pressEffect } from '../public-functions';
 import { Router } from '@angular/router';
@@ -26,7 +26,6 @@ export class Register implements OnInit {
 
   private readonly router = inject(Router);
   private returnUrl = '/';
-  private user: User | null = null;
   protected readonly userRole = signal<Role>('CLIENT');
 
   private builder = inject(FormBuilder);

@@ -6,6 +6,7 @@ import { Login } from './auth/login';
 import { inject } from '@angular/core';
 import { Auth } from './services/auth';
 import { Profile } from './account/profile';
+import { ShopManager } from './account/shop-manager';
 
 const guestGuard: CanActivateFn = () => {
   const auth = inject(Auth);
@@ -14,7 +15,7 @@ const guestGuard: CanActivateFn = () => {
   return auth.isLoggedIn() ? router.createUrlTree(['/']) : true;
 };
 
-const loggedInGuard: CanActivateFn = (_, state) => {
+const loggedAsSeller: CanActivateFn = (_, state) => {
   const auth = inject(Auth);
   const router = inject(Router);
 
@@ -31,5 +32,6 @@ export const routes: Routes = [
   { path: 'register', component: Register, canActivate: [guestGuard] },
   { path: 'login', component: Login, canActivate: [guestGuard] },
   { path: 'profile/:id', component: Profile },
+  { path: 'products/me', component: ShopManager, canActivate: [loggedAsSeller] },
   { path: '**', redirectTo: '' },
 ];

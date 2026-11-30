@@ -149,7 +149,7 @@
 
       @if (isMe()) {
         <div class="form-buttons">
-          <button type="button">Gérer mes produits</button>
+          <button type="button" (click)="openShopManager($event.target)">Gérer mes produits</button>
         </div>
       }
     </section>

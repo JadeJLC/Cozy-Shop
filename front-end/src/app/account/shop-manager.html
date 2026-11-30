@@ -1,0 +1,117 @@
+<main class="manage-page">
+  <section><h1>Gérer mes produits</h1></section>
+  <section class="create-new-product form-page">
+    <h2>Créer un nouveau produit</h2>
+    <form [formGroup]="form">
+      <fieldset>
+        <div>
+          <label for="productname">Nom du produit</label>
+          <input
+            minlength="3"
+            maxlength="60"
+            id="productname"
+            type="text"
+            formControlName="productname"
+            autocomplete="on"
+          />
+
+          @if (productname.invalid && productname.touched) {
+            <p class="error">
+              @if (productname.hasError('required')) {
+                Le produit doit avoir un nom
+              } @else if (productname.hasError('minlength') || productname.hasError('maxlength')) {
+                Le nom du produit doit contenir entre 3 et 60 caractères.
+              }
+            </p>
+          }
+        </div>
+        <div>
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            type="description"
+            formControlName="description"
+            maxlength="900"
+          ></textarea>
+          @if (description.hasError('maxlength')) {
+            <p class="error">La description ne doit pas dépasser 900 caractères.</p>
+          }
+        </div>
+        <div>
+          <label for="price">Prix unitaire</label>
+          <input type="number" name="price" id="price" formControlName="price" min="0.1" />
+
+          @if (price.hasError('min')) {
+            <p class="error">Vous devez entrer un prix supérieur à 0,10€</p>
+          }
+        </div>
+        <div>
+          <label for="quantity">Quantité disponible</label>
+          <input type="number" name="quantity" id="quantity" formControlName="quantity" min="1" />
+
+          @if (quantity.hasError('min')) {
+            <p class="error">
+              Vous devez mettre au moins un exemplaire en vente pour ajouter un produit.
+            </p>
+          }
+        </div>
+      </fieldset>
+
+      <div class="form-buttons">
+        <button type="reset" (click)="reset($event.target)">Réinitialiser le formulaire</button>
+        <button type="submit" (click)="sendForm($event.target)" [disabled]="form.invalid">
+          Mettre en ventre
+        </button>
+      </div>
+    </form>
+    <!-- Formulaire de création de produit -->
+  </section>
+
+  @if (products().length) {
+    <section class="product-manage-list" [class.extended]="isExpanded()">
+      @if (isExpanded()) {
+        <button
+          type="button"
+          (click)="reduceProductList()"
+          title="Réduire la zone"
+          aria-label="Réduire la zone"
+        >
+          ↘
+        </button>
+      } @else {
+        <button
+          type="button"
+          (click)="expandProductList()"
+          title="Agrandir la zone"
+          aria-label="Agrandir la zone"
+        >
+          ⤡
+        </button>
+      }
+      <h2>Gérer les produits existants</h2>
+      <div>
+        @for (product of products(); track product.id) {
+          <article class="product-page">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <div class="product-description">{{ product.description }}</div>
+            <div class="product-count">
+              <span>Restant : {{ product.quantity }} </span>
+              <span>Prix unitaire : {{ product.price }}€</span>
+            </div>
+          </article>
+        }
+      </div>
+      <!-- Liste des produits -->
+      <!-- Possibilité d'ajouter et supprimer des images -->
+      <!-- Possibilité de modifier le prix, la quantité, le nom et la description -->
+      <!-- Possibilité de supprimer un produit -->
+    </section>
+  }
+
+  @if (error(); as err) {
+    <section class="form-error">
+      <h2>Erreur {{ err.code }}</h2>
+      <div>{{ err.message }}</div>
+    </section>
+  }
+</main>

@@ -1,6 +1,6 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { Auth } from '../services/auth';
@@ -59,6 +59,7 @@ export class Profile implements OnInit {
   protected get email() {
     return this.form.controls.email;
   }
+  private readonly router = inject(Router);
 
   ngOnInit(): void {
     const profileId = this.route.snapshot.paramMap.get('id');
@@ -211,5 +212,10 @@ export class Profile implements OnInit {
       code: err.status != 0 ? err.status : 503,
       message: err.error?.message ?? 'Le serveur ne répond pas. Réessayez plus tard.',
     };
+  }
+
+  public openShopManager(target: EventTarget | null) {
+    pressEffect(target);
+    this.router.navigate(['/products/me']);
   }
 }

@@ -23,6 +23,7 @@ export class ProductPage implements OnInit {
   readonly medias = signal<Map<string, Media[]>>(new Map());
   readonly seller = signal<PublicUser>({ id: '', name: '', avatar: '', role: 'CLIENT' });
   readonly error = signal<string | null>(null);
+  protected isMine = signal(false);
 
   protected readonly mediaUrl = mediaUrl;
   protected readonly avatarUrl = avatarUrl;
@@ -55,6 +56,8 @@ export class ProductPage implements OnInit {
     this.productApi.getById(productId).subscribe({
       next: (product) => {
         this.product.set(product);
+        this.isMine.set(product.userId == this.auth.userId());
+
         this.loadSeller(product);
         this.loadMedias(product);
       },
