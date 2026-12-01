@@ -1,0 +1,157 @@
+<main class="profile-page">
+  <section>
+    <h1>
+      @if (isMe()) {
+        Voir et gérer mon compte
+      } @else {
+        Profil d'utilisateur
+      }
+    </h1>
+  </section>
+
+  @if (error(); as err) {
+    <section class="form-error">
+      <h2>Erreur {{ err.code }}</h2>
+      <div>{{ err.message }}</div>
+    </section>
+  }
+
+  <section class="public-profile">
+    <div>
+      <h2>Profil public</h2>
+
+      <!-- Pseudo, avatar et infomations publiques -->
+      <div class="profile-avatar">
+        @if (avatarUrl(); as url) {
+          <img [src]="url" alt="Avatar de {{ user().name }}" />
+        } @else {
+          <span>{{ user().name[0] }}</span>
+        }
+      </div>
+      <h3>{{ user().name }}</h3>
+      <p [class.client]="!isSeller()">
+        @if (isSeller()) {
+          Vendeur
+        } @else {
+          Client
+        }
+      </p>
+    </div>
+  </section>
+
+  @if (isMe()) {
+    <section class="profile-form form-page">
+      <!-- Formulaire de modification de profil -->
+      <h2>Modifier mes données</h2>
+
+      @if (isSeller()) {
+        <div class="avatar-manager">
+          <h3>Avatar</h3>
+          <label for="avatar">Choisir un nouvel avatar</label>
+          <input
+            id="avatar"
+            type="file"
+            accept="image/jpeg,image/png,image/gif"
+            (change)="onAvatarSelected($event)"
+          />
+          <span class="details">Formats : JPG, PNG, GIF. Taille maximale : 2 Mo</span>
+
+          @if (user().avatar) {
+            <button type="button" (click)="removeAvatar($event.target)">
+              Supprimer mon avatar
+            </button>
+          }
+
+          @if (avatarError(); as avatarErr) {
+            <p class="error">{{ avatarErr }}</p>
+          }
+        </div>
+      }
+
+      <form [formGroup]="form">
+        <fieldset>
+          <div>
+            <label for="name">Nom d'utilisateur</label>
+            <input id="name" type="text" formControlName="name" autocomplete="name" />
+
+            @if (name.invalid && name.touched) {
+              <p class="error">
+                @if (name.hasError('required')) {
+                  Le nom est obligatoire.
+                } @else if (name.hasError('maxlength') || name.hasError('minlength')) {
+                  Le nom doit faire entre 3 et 25 caractères.
+                }
+              </p>
+            }
+          </div>
+
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="text" formControlName="email" autocomplete="email" />
+
+            @if (email.invalid && email.touched) {
+              <p class="error">
+                @if (email.hasError('required')) {
+                  L'email est obligatoire.
+                } @else if (email.hasError('email')) {
+                  Veuillez entrer un email valide.
+                }
+              </p>
+            }
+          </div>
+        </fieldset>
+
+        <div class="form-buttons">
+          <button type="button" (click)="reset($event.target)">Annuler</button>
+          <button type="submit" (click)="sendForm($event.target)" [disabled]="form.invalid">
+            Enregistrer les modifications
+          </button>
+        </div>
+      </form>
+
+      @if (saved()) {
+        <p class="success">Profil mis à jour.</p>
+      }
+    </section>
+    <section class="delete-account">
+      @if (!confirmingDelete()) {
+        <button type="button" class="delete" (click)="askDeleteAccount($event.target)">
+          Supprimer mon compte
+        </button>
+      } @else {
+        <p>Cette action est irréversible. Voulez-vous vraiment supprimer votre compte ?</p>
+        <div class="form-buttons">
+          <button type="button" (click)="cancelDeleteAccount($event.target)">Annuler</button>
+          <button type="button" (click)="confirmDeleteAccount($event.target)">
+            Oui, supprimer définitivement
+          </button>
+        </div>
+      }
+    </section>
+  }
+
+  @if (isSeller()) {
+    <section class="profile-products">
+      <h2>Produits en vente</h2>
+      <div>
+        <!-- Produits du vendeur -->
+        @for (product of products(); track product.id) {
+          <article>
+            <h3>
+              <a [routerLink]="['/product', product.id]">{{ product.name }}</a>
+            </h3>
+            <div class="product-price">{{ product.price }} €</div>
+          </article>
+        } @empty {
+          <p>Aucun produit en vente.</p>
+        }
+      </div>
+
+      @if (isMe()) {
+        <div class="form-buttons">
+          <button type="button" (click)="openShopManager($event.target)">Gérer mes produits</button>
+        </div>
+      }
+    </section>
+  }
+</main>

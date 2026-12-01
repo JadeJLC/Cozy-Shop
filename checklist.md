@@ -62,22 +62,22 @@
 
 - [x] Secret JWT partagé via variable d'environnement
 - [x] Revalidation du JWT dans chaque service
-- [ ] Aucun mot de passe ni donnée sensible dans les réponses ou les logs
-- [ ] Validation côté serveur de toutes les entrées
-- [ ] Protection contre l'injection NoSQL
+- [x] Aucun mot de passe ni donnée sensible dans les réponses ou les logs
+- [x] Validation côté serveur de toutes les entrées
+- [x] Protection contre l'injection NoSQL
 
 ## 6. Front Angular
 
-- [ ] `ng new`, structure en modules : auth, products, seller, media
-- [ ] Pages sign-in et sign-up (choix client/seller, avatar pour les sellers)
-- [ ] Mise à jour du profil et de l'avatar
-- [ ] Liste publique des produits (sans filtre ni recherche)
-- [ ] Dashboard seller : créer/modifier/supprimer ses produits
-- [ ] Vue de gestion des médias : upload, suppression, contrôle de taille/type côté client
-- [ ] Intercepteur HTTP (JWT, gestion 401/403)
-- [ ] Guards par rôle
-- [ ] Validation de tous les formulaires, messages d'erreur visibles
-- [ ] Stockage du token (attention XSS)
+- [x] `ng new`, structure en modules
+- [x] Pages sign-in et sign-up (choix client/seller, avatar pour les sellers)
+- [x] Mise à jour du profil et de l'avatar
+- [x] Liste publique des produits (sans filtre ni recherche)
+- [x] Dashboard seller : créer/modifier/supprimer ses produits
+- [x] Vue de gestion des médias : upload, suppression, contrôle de taille/type côté client
+- [x] Intercepteur HTTP (JWT, gestion 401/403)
+- [x] Guards par rôle
+- [x] Validation de tous les formulaires, messages d'erreur visibles
+- [x] Stockage du token (attention XSS)
 
 ## 7. Tests
 

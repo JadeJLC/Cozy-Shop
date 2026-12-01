@@ -1,7 +1,7 @@
 Récupération des fichiers .env
 
 ```bash
-set -a && source config.env && set +a
+set -a && source .env && set +a
 ```
 
 Lancement spring et mongodb

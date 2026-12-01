@@ -1,0 +1,68 @@
+<main>
+  @if (loadingerror()) {
+    <section class="form-error">{{ loadingerror() }}</section>
+  } @else if (!seller().id) {
+    <section>Chargement…</section>
+  } @else {
+    <section class="product-page">
+      @if (editing()) {
+        <app-product-edit
+          [product]="product()"
+          (updatedProduct)="replaceSavedProduct($event)"
+          (cancelled)="onEditCancelled()"
+          (failed)="editError.set($event)"
+        />
+      } @else {
+        <app-image-carousel [productId]="product().id" [alt]="'Image de ' + product().name" />
+
+        <h1>{{ product().name }}</h1>
+
+        <div class="product-description">{{ product().description }}</div>
+
+        <div class="product-count">
+          <span>Restant : {{ product().quantity }} </span>
+          @if (!isSelf()) {
+            <button type="button">Acheter le produit</button>
+          }
+          <span>Prix unitaire : {{ product().price }}€</span>
+        </div>
+      }
+      @if (saved()) {
+        <p class="success">Produit mis à jour.</p>
+      }
+    </section>
+    @if (editError(); as err) {
+      <section class="form-error">
+        <h2>Erreur {{ err.code }}</h2>
+        <div>{{ err.message }}</div>
+      </section>
+    }
+
+    <section class="product-soldby">
+      @if (seller().avatar) {
+        <div class="product-seller-avatar">
+          <img [src]="avatarUrl(seller().id)" alt="Avatar de {{ seller().name }}" />
+        </div>
+      }
+      <span>
+        Vendu par
+        <a [routerLink]="['/profile', seller().id]">{{ seller().name }}</a>
+      </span>
+      @if (isSelf() && !editing()) {
+        @if (confirmingDelete()) {
+          <p>Cette action est irréversible. Voulez-vous vraiment supprimer ce produit ?</p>
+          <button type="button" (click)="cancelDeleteProduct($event.target)">Annuler</button>
+          <button type="button" class="delete" (click)="confirmDeleteProduct($event.target)">
+            Oui, supprimer définitivement
+          </button>
+        } @else {
+          <button type="button" (click)="editArticlePage($event.target)">Modifier l'article</button>
+          <button type="button" class="delete" (click)="askDeleteProduct($event.target)">
+            Supprimer l'article
+          </button>
+        }
+      }
+      <!-- <button type="button">Voir ses autres articles</button> -->
+    </section>
+  }
+</main>

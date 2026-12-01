@@ -1,0 +1,130 @@
+<main>
+  <section class="form-page">
+    <h1>Créer un nouvel utilisateur</h1>
+    <form [formGroup]="form">
+      <fieldset>
+        <div>
+          <label for="name">Nom d'utilisateur</label>
+          <input id="name" type="text" formControlName="name" autocomplete="name" />
+
+          @if (name.invalid && name.touched) {
+            <p class="error">
+              @if (name.hasError('required')) {
+                Le nom est obligatoire.
+              } @else if (name.hasError('maxlength') || name.hasError('minlength')) {
+                Le nom doit faire entre 3 et 25 caractères.
+              }
+            </p>
+          }
+        </div>
+
+        <div>
+          <label for="role">S'inscrire en tant que...</label>
+          <select name="role" id="role" formControlName="role">
+            <option value="CLIENT">Client</option>
+            <option value="SELLER">Vendeur</option>
+          </select>
+          <span class="details">Attention, cette donnée n'est pas modifiable</span>
+
+          @if (role.invalid && role.touched) {
+            <p class="error">
+              @if (role.hasError('required')) {
+                Veuillez choisir un rôle.
+              }
+            </p>
+          }
+        </div>
+
+        <div>
+          <label for="email">Email</label>
+          <input id="email" type="text" formControlName="email" autocomplete="email" />
+
+          @if (email.invalid && email.touched) {
+            <p class="error">
+              @if (email.hasError('required')) {
+                L'email est obligatoire.
+              } @else if (email.hasError('email')) {
+                Veuillez entrer un email valide.
+              }
+            </p>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <div>
+          <label for="password">Mot de passe</label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            autocomplete="new-password"
+          />
+          @if (password.invalid && password.touched) {
+            <p class="error">
+              @if (password.hasError('required')) {
+                Veuillez entrer un mot de passe.
+              } @else if (password.hasError('minlength') || password.hasError('maxlength')) {
+                Le mot de passe doit faire entre 8 et 25 caractères.
+              }
+            </p>
+          }
+        </div>
+
+        <div>
+          <label for="password">Confirmer le mot de passe</label>
+          <input
+            id="confirmpassword"
+            type="password"
+            formControlName="confirmPassword"
+            autocomplete="new-password"
+          />
+          @if (confirmPassword.touched && confirmPassword.hasError('required')) {
+            <p class="error">Veuillez confirmer le mot de passe.</p>
+          } @else if (confirmPassword.touched && password.touched && form.hasError('mismatch')) {
+            <p class="error">Les mots de passe ne correspondent pas.</p>
+          }
+        </div>
+      </fieldset>
+
+      <div class="form-buttons" style="gap: 30px">
+        <h3>Déjà inscrit.e ?</h3>
+        <button type="button" (click)="loginAccount($event.target)">Me connecter</button>
+      </div>
+
+      <div class="form-buttons">
+        <button type="reset" (click)="reset($event.target)">Réinitialiser le formulaire</button>
+        <button type="submit" (click)="sendForm($event.target)" [disabled]="form.invalid">
+          Valider mon inscription
+        </button>
+      </div>
+    </form>
+  </section>
+
+  @if (error(); as err) {
+    <section class="form-error">
+      <h2>Erreur {{ err.code }}</h2>
+      <div>{{ err.message }}</div>
+    </section>
+  }
+
+  <div class="popup-wrapper" [class.hidden]="!showPopup()">
+    <div>
+      <h2>Inscription confirmée</h2>
+      Inscription confirmée en tant que
+      @if (userRole() == 'CLIENT') {
+        client.
+      } @else {
+        vendeur.
+      }
+
+      @if (userRole() == 'SELLER') {
+        Vous pouvez accéder à votre profil pour ajouter un avatar et commencer à vendre des
+        produits.
+      } @else {
+        Vous pouvez modifier votre profil ou continuer de parcourir le catalogue.
+      }
+      <button type="button" (click)="confirmRegistration($event.target)">OK</button>
+    </div>
+  </div>
+</main>

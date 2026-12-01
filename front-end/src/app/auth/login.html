@@ -1,0 +1,65 @@
+<main>
+  <section class="form-page">
+    <h1>Connexion</h1>
+    <form [formGroup]="form">
+      <fieldset>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" type="text" formControlName="email" autocomplete="email" />
+
+          @if (email.invalid && email.touched) {
+            <p class="error">
+              @if (email.hasError('required')) {
+                L'email est obligatoire.
+              } @else if (email.hasError('email')) {
+                Veuillez entrer un email valide.
+              }
+            </p>
+          }
+        </div>
+        <div>
+          <label for="password">Mot de passe</label>
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            autocomplete="current-password"
+          />
+          @if (password.invalid && password.touched) {
+            <p class="error">
+              @if (password.hasError('required')) {
+                Veuillez entrer un mot de passe.
+              }
+            </p>
+          }
+        </div>
+      </fieldset>
+
+      <div class="form-buttons" style="gap: 30px">
+        <h3>Pas encore de compte ?</h3>
+        <button type="button" (click)="openRegisterForm($event.target)">Créer un compte</button>
+      </div>
+
+      <div class="form-buttons">
+        <button type="reset" (click)="reset($event.target)">Réinitialiser le formulaire</button>
+        <button type="submit" (click)="sendForm($event.target)" [disabled]="form.invalid">
+          Me connecter
+        </button>
+      </div>
+    </form>
+  </section>
+
+  @if (error(); as err) {
+    <section class="form-error">
+      <h2>Erreur {{ err.code }}</h2>
+      <div>{{ err.message }}</div>
+    </section>
+  }
+
+  <div class="popup-wrapper" [class.hidden]="!showPopup()">
+    <div>
+      <h2>Connexion réussie</h2>
+      Retour à la page précédente
+    </div>
+  </div>
+</main>

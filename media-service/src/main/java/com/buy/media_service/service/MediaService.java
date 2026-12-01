@@ -48,12 +48,12 @@ public class MediaService {
     public MediaResponse uploadMedia(String userId, String productId, MultipartFile file) {
         ProductInfo productInfo = productClient.getProductInfo(productId);
 
-        if (!productInfo.sellerId().equals(userId)) {
+        if (!productInfo.userId().equals(userId)) {
             throw new ProductIsNotYoursException();
         }
 
         if (mediaRepository.countByProductId(productId) >= maxImages) {
-            throw new TooManyImagesException();
+            throw new TooManyImagesException(maxImages);
         }
 
         String mediaName = storageService.saveUploadedFile(file);
@@ -102,7 +102,7 @@ public class MediaService {
 
         ProductInfo productInfo = productClient.getProductInfo(media.getProductId());
 
-        if (!productInfo.sellerId().equals(userId)) {
+        if (!productInfo.userId().equals(userId)) {
             throw new ProductIsNotYoursException();
         }
 
