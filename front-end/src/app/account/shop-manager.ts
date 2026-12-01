@@ -1,16 +1,24 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { UserApi } from '../services/user-api';
-import { FormError, Product, ProductForm, PublicUser } from '../models';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
+import { Router } from '@angular/router';
+import { FormError, Product, ProductForm } from '../models';
 import { ProductApi } from '../services/product-api';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Auth } from '../services/auth';
 import { pressEffect } from '../public-functions';
 
+import { ProductEdit } from '../products/product-edit';
+import { ImageCarousel } from '../products/image-carousel';
+
 @Component({
   selector: 'app-shop-manager',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, ProductEdit, ImageCarousel],
   templateUrl: './shop-manager.html',
 })
 export class ShopManager implements OnInit {
@@ -21,6 +29,10 @@ export class ShopManager implements OnInit {
 
   protected readonly error = signal<FormError | null>(null);
   protected isExpanded = signal(false);
+  protected readonly editingId = signal<string | null>(null);
+  protected readonly deletingId = signal<string | null>(null);
+
+  protected userId = '';
 
   //   Formulaire de création de produit
   private builder = inject(FormBuilder);
@@ -44,9 +56,17 @@ export class ShopManager implements OnInit {
   protected form = this.builder.nonNullable.group({
     productname: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(60)]],
     description: ['', [Validators.maxLength(900)]],
-    price: ['', Validators.min(0.1)],
-    quantity: ['', Validators.min(1)],
+    price: ['', [Validators.required, Validators.min(0.1)]],
+    quantity: ['', [Validators.required, Validators.min(1), this.integerOnly]],
   });
+
+  private integerOnly(control: AbstractControl): ValidationErrors | null {
+    const value = control.value;
+    if (value === null || value === '') {
+      return null;
+    }
+    return Number.isInteger(Number(value)) ? null : { integer: true };
+  }
 
   ngOnInit(): void {
     const userId = this.auth.userId();
@@ -56,7 +76,13 @@ export class ShopManager implements OnInit {
       return;
     }
 
-    this.productApi.getBySeller(userId).subscribe({
+    this.userId = userId;
+
+    this.loadProducts();
+  }
+
+  public loadProducts() {
+    this.productApi.getBySeller(this.userId).subscribe({
       next: (products) => this.products.set(products),
       error: () => {},
     });
@@ -82,7 +108,9 @@ export class ShopManager implements OnInit {
 
     this.error.set(null);
     this.productApi.create(product).subscribe({
-      next: () => {},
+      next: () => {
+        this.loadProducts();
+      },
       error: (err: HttpErrorResponse) => {
         this.error.set({
           code: err.status != 0 ? err.status : 503,
@@ -98,5 +126,60 @@ export class ShopManager implements OnInit {
 
   protected reduceProductList() {
     this.isExpanded.set(false);
+  }
+
+  // Modification d'un produit
+  protected startEdit(target: EventTarget | null, productId: string) {
+    pressEffect(target);
+    this.error.set(null);
+    this.deletingId.set(null);
+    this.editingId.set(productId);
+  }
+
+  protected replaceSavedProduct(updated: Product) {
+    this.products.update((list) => list.map((p) => (p.id === updated.id ? updated : p)));
+    this.editingId.set(null);
+  }
+
+  protected onEditCancelled() {
+    this.editingId.set(null);
+    this.error.set(null);
+  }
+
+  // Suppression d'un produit
+  protected askDeleteProduct(target: EventTarget | null, productId: string) {
+    pressEffect(target);
+    setTimeout(() => {
+      this.error.set(null);
+      this.deletingId.set(productId);
+    }, 100);
+  }
+
+  protected cancelDeleteProduct(target: EventTarget | null) {
+    pressEffect(target);
+    setTimeout(() => {
+      this.deletingId.set(null);
+    }, 100);
+  }
+
+  protected confirmDeleteProduct(target: EventTarget | null, productId: string) {
+    pressEffect(target);
+    this.error.set(null);
+
+    setTimeout(() => {
+      this.productApi.delete(productId).subscribe({
+        next: () => {
+          this.products.update((list) => list.filter((p) => p.id !== productId));
+          this.deletingId.set(null);
+        },
+        error: (err: HttpErrorResponse) => {
+          this.deletingId.set(null);
+          this.error.set({
+            code: err.status != 0 ? err.status : 503,
+            message: err.error?.message ?? 'Le serveur ne répond pas. Réessayez plus tard.',
+          });
+        },
+      });
+    }, 100);
   }
 }

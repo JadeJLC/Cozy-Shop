@@ -1,0 +1,114 @@
+<article class="product-edit form-page">
+  <form [formGroup]="form">
+    <fieldset>
+      <div>
+        <label for="edit-name">Nom du produit</label>
+        <input
+          id="edit-name"
+          type="text"
+          formControlName="name"
+          minlength="3"
+          maxlength="60"
+          autocomplete="off"
+        />
+
+        @if (name.invalid && name.touched) {
+          <p class="error">
+            @if (name.hasError('required')) {
+              Le produit doit avoir un nom.
+            } @else if (name.hasError('minlength') || name.hasError('maxlength')) {
+              Le nom du produit doit contenir entre 3 et 60 caractères.
+            }
+          </p>
+        }
+      </div>
+    </fieldset>
+    <fieldset>
+      <div>
+        <label for="edit-description">Description</label>
+        <textarea id="edit-description" formControlName="description" maxlength="900"></textarea>
+
+        @if (description.hasError('maxlength')) {
+          <p class="error">La description ne doit pas dépasser 900 caractères.</p>
+        }
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <div>
+        <label for="edit-price">Prix unitaire (€)</label>
+        <input id="edit-price" type="number" formControlName="price" min="0" step="0.01" />
+
+        @if (price.invalid && price.touched) {
+          <p class="error">
+            @if (price.hasError('required')) {
+              Veuillez entrer un prix.
+            } @else if (price.hasError('min')) {
+              Le prix ne peut pas être négatif.
+            }
+          </p>
+        }
+      </div>
+
+      <div>
+        <label for="edit-quantity">Quantité disponible</label>
+        <input id="edit-quantity" type="number" formControlName="quantity" min="0" step="1" />
+
+        @if (quantity.invalid && quantity.touched) {
+          <p class="error">
+            @if (quantity.hasError('required')) {
+              Veuillez entrer une quantité.
+            } @else if (quantity.hasError('min')) {
+              La quantité ne peut pas être négative.
+            } @else if (quantity.hasError('integer')) {
+              La quantité doit être un nombre entier.
+            }
+          </p>
+        }
+      </div>
+    </fieldset>
+
+    <div class="product-edit-images avatar-manager">
+      <h3>Images ({{ medias().length }})</h3>
+
+      <div class="details product-image-list">
+        @for (media of medias(); track media.id) {
+          <article>
+            <img [src]="mediaUrl(media.id)" alt="Image de {{ name.value }}" />
+            <button
+              type="button"
+              aria-label="Supprimer cette image"
+              title="Supprimer cette image"
+              (click)="removeImage($event.target, media.id)"
+            >
+              ✕
+            </button>
+          </article>
+        } @empty {
+          <p>Aucune image pour ce produit.</p>
+        }
+      </div>
+
+      <label for="edit-image">Ajouter une image</label>
+      <input
+        id="edit-image"
+        type="file"
+        accept="image/jpeg,image/png,image/gif"
+        [disabled]="uploading()"
+        (change)="onImageSelected($event)"
+      />
+      <span class="details">Formats : JPG, PNG, GIF. Taille maximale : 2 Mo</span>
+
+      @if (imageError(); as imgErr) {
+        <p class="error">{{ imgErr }}</p>
+      }
+    </div>
+
+    <div class="form-buttons">
+      <button type="button" (click)="cancel($event.target)">Annuler</button>
+      <button type="submit" (click)="sendForm($event.target)" [disabled]="form.invalid || saving()">
+        Enregistrer
+      </button>
+    </div>
+  </form>
+</article>

@@ -1,0 +1,25 @@
+<div class="product-image">
+  @if (medias().length > 0) {
+    <img [src]="mediaUrl(medias()[current()].id)" [alt]="alt()" />
+
+    @if (medias().length > 1) {
+      <button
+        type="button"
+        class="product-images-prev"
+        aria-label="Image précédente"
+        (click)="showPrevious()"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        class="product-images-next"
+        aria-label="Image suivante"
+        (click)="showNext()"
+      >
+        ›
+      </button>
+      <span class="product-images-counter">{{ current() + 1 }} / {{ medias().length }}</span>
+    }
+  }
+</div>

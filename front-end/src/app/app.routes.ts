@@ -19,7 +19,7 @@ const loggedAsSeller: CanActivateFn = (_, state) => {
   const auth = inject(Auth);
   const router = inject(Router);
 
-  return auth.isLoggedIn()
+  return auth.isLoggedIn() && auth.isSeller()
     ? true
     : new RedirectCommand(router.parseUrl('/login'), {
         state: { returnUrl: state.url },

@@ -9,6 +9,8 @@ import { avatarUrl, mediaUrl } from '../api.config';
 import { Auth } from '../services/auth';
 import { pressEffect } from '../public-functions';
 
+import { ImageCarousel } from '../products/image-carousel';
+
 @Component({
   selector: 'app-product',
   imports: [RouterLink],
@@ -22,12 +24,11 @@ export class ProductPage implements OnInit {
 
   readonly medias = signal<Map<string, Media[]>>(new Map());
   readonly seller = signal<PublicUser>({ id: '', name: '', avatar: '', role: 'CLIENT' });
-  readonly error = signal<string | null>(null);
-  protected isMine = signal(false);
+  readonly loadingerror = signal<string | null>(null);
 
   protected readonly mediaUrl = mediaUrl;
   protected readonly avatarUrl = avatarUrl;
-  protected editing = false;
+  protected editing = signal(false);
 
   private route = inject(ActivatedRoute);
 
@@ -50,32 +51,31 @@ export class ProductPage implements OnInit {
   ngOnInit(): void {
     const productId = this.route.snapshot.paramMap.get('id');
     if (!productId) {
-      this.error.set('Produit introuvable.');
+      this.loadingerror.set('Produit introuvable.');
       return;
     }
     this.productApi.getById(productId).subscribe({
       next: (product) => {
         this.product.set(product);
-        this.isMine.set(product.userId == this.auth.userId());
 
         this.loadSeller(product);
         this.loadMedias(product);
       },
       error: () => {
-        this.error.set('Impossible de charger les produits pour le moment.');
+        this.loadingerror.set('Impossible de charger les produits pour le moment.');
       },
     });
   }
 
   public editArticlePage(target: EventTarget | null): void {
     pressEffect(target);
-    this.editing = !this.editing;
+    this.editing.set(!this.editing());
   }
 
   private loadSeller(product: Product): void {
     this.userApi.getUser(product.userId).subscribe({
       next: (user) => this.seller.set(user ?? { id: '', name: '', avatar: '' }),
-      error: () => this.error.set('Impossible de charger le vendeur.'),
+      error: () => this.loadingerror.set('Impossible de charger le vendeur.'),
     });
   }
 

@@ -1,10 +1,10 @@
 <main>
-  @if (error()) {
-    <section class="form-error">{{ error() }}</section>
+  @if (loadingerror()) {
+    <section class="form-error">{{ loadingerror() }}</section>
   } @else if (!seller().id) {
     <section>Chargement…</section>
   } @else {
-    <section class="product-page" [class.editing]="editing">
+    <section class="product-page" [class.editing]="editing()">
       @let images = medias().get(product().id) ?? [];
       @let current = currentIndex(product().id);
 
@@ -40,7 +40,7 @@
 
       <div class="product-count">
         <span>Restant : {{ product().quantity }} </span>
-        @if (!isMine()) {
+        @if (!isSelf()) {
           <button type="button">Acheter le produit</button>
         }
         <span>Prix unitaire : {{ product().price }}€</span>
