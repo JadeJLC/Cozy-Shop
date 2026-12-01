@@ -22,6 +22,7 @@ export class ImageCarousel implements OnInit {
   protected readonly medias = signal<Media[]>([]);
 
   private readonly index = signal(0);
+  protected readonly error = signal('');
 
   // Reste valide si le nombre d'images change
   protected readonly current = computed(() =>
@@ -31,7 +32,9 @@ export class ImageCarousel implements OnInit {
   ngOnInit(): void {
     this.mediaApi.getByProduct(this.productId()).subscribe({
       next: (medias) => this.medias.set(medias),
-      error: () => {},
+      error: () => {
+        this.error.set('Impossible de charger les produits pour le moment.');
+      },
     });
   }
 

@@ -84,8 +84,15 @@ export class ShopManager implements OnInit {
   public loadProducts() {
     this.productApi.getBySeller(this.userId).subscribe({
       next: (products) => this.products.set(products),
-      error: () => {},
+      error: (err: HttpErrorResponse) => this.error.set(this.toFormError(err)),
     });
+  }
+
+  private toFormError(err: HttpErrorResponse): FormError {
+    return {
+      code: err.status != 0 ? err.status : 503,
+      message: err.error?.message ?? 'Le serveur ne répond pas. Réessayez plus tard.',
+    };
   }
 
   public reset(target: EventTarget | null) {

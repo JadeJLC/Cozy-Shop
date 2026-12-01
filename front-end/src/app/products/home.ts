@@ -52,7 +52,10 @@ export class Home implements OnInit {
     for (const product of products) {
       this.mediaApi.getByProduct(product.id).subscribe({
         next: (medias) => this.medias.update((map) => new Map(map).set(product.id, medias)),
-        error: () => {},
+        error: () => {
+          this.error.set('Impossible de charger les images du produit.');
+          this.loading.set(false);
+        },
       });
     }
   }
@@ -72,7 +75,10 @@ export class Home implements OnInit {
   private loadSellers(products: Product[]): void {
     this.userApi.getPublic(products.map((p) => p.userId)).subscribe({
       next: (users) => this.sellers.set(new Map(users.map((u) => [u.id, u]))),
-      error: () => {},
+      error: () => {
+        this.error.set('Impossible de charger le vendeur du produit.');
+        this.loading.set(false);
+      },
     });
   }
 
