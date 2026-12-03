@@ -7,7 +7,7 @@ import { ProductApi } from '../services/product-api';
 import { UserApi } from '../services/user-api';
 import { Media, Product, PublicUser } from '../models';
 
-import { pressEffect, openRegisterForm } from '../public-functions';
+import { pressEffect, openRegisterForm, openProfilePage } from '../public-functions';
 import { Router } from '@angular/router';
 
 const PREVIEW_LENGTH = 100;
@@ -20,6 +20,7 @@ export class Home implements OnInit {
   private productApi = inject(ProductApi);
   private mediaApi = inject(MediaApi);
   private userApi = inject(UserApi);
+  private authService = inject(Auth);
   private auth = inject(Auth);
 
   private readonly router = inject(Router);
@@ -88,6 +89,12 @@ export class Home implements OnInit {
 
   isSeller(): boolean {
     return this.auth.isSeller();
+  }
+
+  public openProfile(target: EventTarget | null) {
+    const userId = this.authService.userId();
+    if (!userId) return;
+    openProfilePage(target, userId, this.router);
   }
 
   createPreview(description: string): string {

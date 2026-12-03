@@ -50,12 +50,11 @@
             id="quantity"
             formControlName="quantity"
             min="1"
+            max="20"
           />
 
-          @if (quantity.hasError('min')) {
-            <p class="error">
-              Vous devez mettre au moins un exemplaire en vente pour ajouter un produit.
-            </p>
+          @if (quantity.hasError('min') || quantity.hasError('max')) {
+            <p class="error">Veuillez entrer une quantité entre 1 et 20 produits.</p>
           } @else if (quantity.hasError('integer')) {
             La quantité doit être un nombre entier.
           }
