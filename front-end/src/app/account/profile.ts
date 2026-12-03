@@ -1,7 +1,8 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal, DestroyRef } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { Auth } from '../services/auth';
 import { UserApi } from '../services/user-api';
@@ -61,12 +62,26 @@ export class Profile implements OnInit {
   }
   private readonly router = inject(Router);
 
-  ngOnInit(): void {
-    const profileId = this.route.snapshot.paramMap.get('id');
+  private destroyRef = inject(DestroyRef);
 
-    if (!profileId) {
-      return;
-    }
+  ngOnInit(): void {
+    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+      const profileId = params.get('id');
+      if (profileId) {
+        this.loadProfile(profileId);
+      }
+    });
+  }
+
+  private loadProfile(profileId: string): void {
+    // Remise à zéro de l'état du profil précédent
+    this.user.set({ id: '', name: '', avatar: null, role: 'CLIENT' });
+    this.me.set(null);
+    this.products.set([]);
+    this.error.set(null);
+    this.avatarError.set(null);
+    this.saved.set(false);
+    this.confirmingDelete.set(false);
 
     this.isMe.set(profileId === this.auth.userId());
 

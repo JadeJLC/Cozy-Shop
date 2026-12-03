@@ -910,7 +910,6 @@ section h1::after {
   border-radius: 15px;
   position: relative;
   padding: 3px;
-  flex: 1;
   overflow: hidden;
   min-width: calc(30% - 6px);
 }
