@@ -57,7 +57,7 @@ export class ShopManager implements OnInit {
     productname: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(60)]],
     description: ['', [Validators.maxLength(900)]],
     price: ['', [Validators.required, Validators.min(0.1)]],
-    quantity: ['', [Validators.required, Validators.min(1), this.integerOnly]],
+    quantity: ['', [Validators.required, Validators.min(1), Validators.max(20), this.integerOnly]],
   });
 
   private integerOnly(control: AbstractControl): ValidationErrors | null {

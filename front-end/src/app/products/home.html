@@ -15,14 +15,18 @@
       vos prix vous-mêmes&nbsp;!
 
       <aside>
-        <button type="button">Gérer vos produits en vente</button>
+        <button type="button" (click)="openProfile($event.target)">
+          Gérer votre compte et vos produits
+        </button>
       </aside>
     } @else {
       Parcourez les créations en vente sur la boutique depuis le catalogue. Achetez ce qui vous
       plaît&nbsp;!
 
       <aside>
-        <button type="button">Gérer votre compte personnel</button>
+        <button type="button" (click)="openProfile($event.target)">
+          Gérer votre compte personnel
+        </button>
       </aside>
     }
   </section>

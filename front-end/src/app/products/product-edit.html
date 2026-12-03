@@ -60,6 +60,8 @@
               Veuillez entrer une quantité.
             } @else if (quantity.hasError('min')) {
               La quantité ne peut pas être négative.
+            } @else if (quantity.hasError('max')) {
+              Vous ne pouvez pas vendre plus de 20 exemplaires du même produit.
             } @else if (quantity.hasError('integer')) {
               La quantité doit être un nombre entier.
             }

@@ -56,7 +56,7 @@ export class ProductEdit implements OnInit {
     name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(60)]],
     description: ['', [Validators.maxLength(900)]],
     price: [0, [Validators.required, Validators.min(0)]],
-    quantity: [0, [Validators.required, Validators.min(0), this.integerOnly]],
+    quantity: [0, [Validators.required, Validators.min(0), Validators.max(20), this.integerOnly]],
   });
 
   private integerOnly(control: AbstractControl): ValidationErrors | null {
