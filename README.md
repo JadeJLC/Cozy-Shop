@@ -26,8 +26,6 @@ C'est un projet d'études en groupe développé dans le cadre de la formation à
 
 ## Technologies utilisées
 
-**Language & Framework:**
-
 [![Java](https://img.shields.io/badge/Java_17-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![Angular](https://img.shields.io/badge/Angular_21-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.dev/)
@@ -213,6 +211,6 @@ Ce projet permet de développer des compétences dans :
 
 <div align="center">
 
-Par [JadeJLC](https://github.com/JadeJLC) & l'équipe Zone01
+Par [JadeJLC](https://github.com/JadeJLC)
 
 </div>
