@@ -186,10 +186,10 @@ Ce projet permet de développer des compétences dans :
 
 - [ ] Achat de produits et panier
 - [ ] Rendre configurables par environnement l'adresse de l'API côté front, les origines CORS, l'adresse de Kafka et l'URL du service produits côté médias (aujourd'hui écrites en dur)
-- [ ] Brancher les tests unitaires et d'intégration
+- [x] Brancher les tests unitaires et d'intégration
 
 <div align="center">
 
-Par [JadeJLC](https://github.com/JadeJLC)
+Par [JadeJLC](https://github.com/JadeJLC) et [Nathan Paccoud](https://github.com/NathPacc)
 
 </div>
