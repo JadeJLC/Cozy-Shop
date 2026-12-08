@@ -1,3 +1,18 @@
+# Arborescence attendue :
+#   ./user-service     (pom.xml, src/...)
+#   ./product-service
+#   ./media-service
+#   ./api-gateway
+#   ./front-end        (package.json, angular.json, src/...)
+#   ./Dockerfile.service
+#   ./docker-compose.yml
+#   ./.env
+
+x-common-env: &common-env
+  JWT_SECRET: ${JWT_SECRET}
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:19092
+  SPRING_KAFKA_CONSUMER_AUTO_OFFSET_RESET: earliest
+
 services:
   mongo:
     image: mongo:7
@@ -6,14 +21,149 @@ services:
       - "27017:27017"
     volumes:
       - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
     restart: unless-stopped
 
   kafka:
-    image: apache/kafka
+    image: apache/kafka:latest
     container_name: buy01-kafka
     ports:
-      - "9092:9092"
+      - "9092:9092"   # accès depuis la machine hôte
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:19092,CONTROLLER://:9093,EXTERNAL://:9092
+      # PLAINTEXT = réseau Docker (kafka:19092), EXTERNAL = hôte (localhost:9092)
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:19092,EXTERNAL://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:19092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+    restart: unless-stopped
+
+  user-service:
+    build:
+      context: ./user-service
+      dockerfile: ../Dockerfile.service
+    container_name: buy01-user-service
+    ports:
+      - "8081:8081"
+    environment:
+      <<: *common-env
+      SERVER_PORT: 8081
+      # Spring Boot 4 : spring.mongodb.uri ; l'ancienne clé est gardée par sécurité
+      SPRING_MONGODB_URI: mongodb://mongo:27017/user_db
+      SPRING_DATA_MONGODB_URI: mongodb://mongo:27017/user_db
+      SPRING_KAFKA_CONSUMER_GROUP_ID: user-service
+      JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:-60}
+      SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE: ${MAX_FILE_SIZE:-2MB}
+      SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE: ${MAX_FILE_SIZE:-2MB}
+      AVATAR_STORAGE_DIR: /data/avatars
+    volumes:
+      - avatars-data:/data/avatars
+    depends_on:
+      mongo:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    restart: unless-stopped
+
+  product-service:
+    build:
+      context: ./product-service
+      dockerfile: ../Dockerfile.service
+    container_name: buy01-product-service
+    ports:
+      - "8082:8082"
+    environment:
+      <<: *common-env
+      SERVER_PORT: 8082
+      SPRING_MONGODB_URI: mongodb://mongo:27017/product_db
+      SPRING_DATA_MONGODB_URI: mongodb://mongo:27017/product_db
+      SPRING_KAFKA_CONSUMER_GROUP_ID: product-service
+    depends_on:
+      mongo:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    restart: unless-stopped
+
+  media-service:
+    build:
+      context: ./media-service
+      dockerfile: ../Dockerfile.service
+    container_name: buy01-media-service
+    ports:
+      - "8083:8083"
+    environment:
+      <<: *common-env
+      SERVER_PORT: 8083
+      SPRING_MONGODB_URI: mongodb://mongo:27017/media_db
+      SPRING_DATA_MONGODB_URI: mongodb://mongo:27017/media_db
+      SPRING_KAFKA_CONSUMER_GROUP_ID: media-service
+      PRODUCT_SERVICE_URL: http://product-service:8082
+      MAX_IMAGES_PER_PRODUCT: ${MAX_IMAGES_PER_PRODUCT:-5}
+      SPRING_SERVLET_MULTIPART_MAX_FILE_SIZE: ${MAX_FILE_SIZE:-2MB}
+      SPRING_SERVLET_MULTIPART_MAX_REQUEST_SIZE: ${MAX_FILE_SIZE:-2MB}
+      MEDIA_STORAGE_DIR: /data/media
+    volumes:
+      - media-data:/data/media
+    depends_on:
+      mongo:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      product-service:
+        condition: service_started
+    restart: unless-stopped
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: ../Dockerfile.service
+    container_name: buy01-api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
+      SERVER_PORT: 8080
+      # Routes de la gateway (lues par ses application.properties)
+      USER_SERVICE_URL: http://user-service:8081
+      PRODUCT_SERVICE_URL: http://product-service:8082
+      MEDIA_SERVICE_URL: http://media-service:8083
+      RATE_LIMIT_CAPACITY: ${RATE_LIMIT_CAPACITY:-5}
+      RATE_LIMIT_REFILL_MINUTES: ${RATE_LIMIT_REFILL_MINUTES:-1}
+    depends_on:
+      - user-service
+      - product-service
+      - media-service
+    restart: unless-stopped
+
+  front-end:
+    build:
+      context: ./front-end
+    container_name: buy01-front-end
+    ports:
+      # 4200 obligatoire : la CORS de la gateway n'autorise que http://localhost:4200
+      - "4200:80"
+    depends_on:
+      - api-gateway
     restart: unless-stopped
 
 volumes:
   mongo-data:
+  avatars-data:
+  media-data:

@@ -1,0 +1,25 @@
+# syntax=docker/dockerfile:1
+# Dockerfile partagé par les 4 services Spring Boot (Maven).
+# Le contexte de build est le dossier du service (voir docker-compose.yml).
+
+# ---------- Étape 1 : build ----------
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /app
+
+# Cache des dépendances : on copie le pom avant les sources
+COPY pom.xml ./
+RUN --mount=type=cache,target=/root/.m2 mvn -q -B dependency:go-offline
+
+COPY src ./src
+# Tests ignorés : UserServiceApplicationTests (@SpringBootTest) nécessite Mongo/Kafka
+RUN --mount=type=cache,target=/root/.m2 mvn -q -B package -DskipTests
+
+# ---------- Étape 2 : exécution ----------
+FROM eclipse-temurin:21-jre
+RUN groupadd -r app && useradd -r -g app app \
+    && mkdir -p /data/avatars /data/media \
+    && chown -R app:app /data
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+USER app
+ENTRYPOINT ["java", "-jar", "app.jar"]

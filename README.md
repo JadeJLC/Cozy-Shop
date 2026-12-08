@@ -72,34 +72,13 @@ Maven n'est pas à installer : chaque service fournit son propre wrapper (`mvnw`
 
     `JWT_EXPIRATION_MINUTES` est la durée de validité du jeton de connexion, en minutes. Les autres paramètres (adresse de MongoDB, dossiers d'envoi des images, URL des services) ont des valeurs par défaut dans les fichiers `application.properties` de chaque service.
 
-3.  **Démarrer MongoDB et Kafka**
+3.  **Démarrer l'application**
 
     ```bash
-    docker compose up -d
+    docker compose up --build
     ```
 
-4.  **Lancer les quatre services Spring Boot**
-
-    Dans un terminal par service, depuis le dossier du service (`api-gateway`, `user-service`, `product-service`, `media-service`) :
-
-    ```bash
-    ./mvnw spring-boot:run
-    ```
-
-    (`mvnw.cmd spring-boot:run` sous Windows.)
-
-5.  **Lancer le front Angular**
-
-    Depuis le dossier `front-end` :
-
-    ```bash
-    npm install
-    npm start
-    ```
-
-    `npm start` ne lance que le front, pas le back-end.
-
-6.  **Accéder à l'application**
+4.  **Accéder à l'application**
 
     Ouvrez votre navigateur et accédez à :
 
