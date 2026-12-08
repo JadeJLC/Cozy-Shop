@@ -14,6 +14,7 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.time.Duration;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -53,11 +54,10 @@ public class RateLimitFilter extends OncePerRequestFilter {
                 response.setContentType(MediaType.APPLICATION_JSON_VALUE); 
                 response.setCharacterEncoding("UTF-8");
 
-                Map<String, Object> errorDetails = Map.of(
-                    "status", 429,
-                    "message", "Trop de tentatives de connexion. Réessayez plus tard.",
-                    "errors", null
-                );
+                Map<String, Object> errorDetails = new LinkedHashMap<>();
+                errorDetails.put("status", 429);
+                errorDetails.put("message", "Trop de tentatives de connexion. Réessayez plus tard.");
+                errorDetails.put("errors", null);
 
                 response.getWriter().write(objectMapper.writeValueAsString(errorDetails));
                 return;
