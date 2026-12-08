@@ -55,7 +55,7 @@ export class ProductEdit implements OnInit {
   protected form = this.builder.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(60)]],
     description: ['', [Validators.maxLength(900)]],
-    price: [0, [Validators.required, Validators.min(0)]],
+    price: [0, [Validators.required, Validators.min(0), Validators.max(8000)]],
     quantity: [0, [Validators.required, Validators.min(0), Validators.max(20), this.integerOnly]],
   });
 
